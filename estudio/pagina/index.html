@@ -363,6 +363,105 @@ ol.order li.bad{border-color:var(--accent2)}
 dialog.player{overflow:auto}
 @media (max-width:1360px){nav.tabs button{padding:8px 10px;font-size:15.5px}}
 @media (max-width:1160px) and (min-width:821px){.brand{display:none}}
+/* ===== árbol rojo-negro: colores reales ===== */
+:root{--rb-red:#d32f2f;--rb-black:#1d1d1f;--rb-black-line:#1d1d1f;--rb-hl:#f0a800;--rbdur:.5s}
+[data-theme="dark"]{--rb-red:#e5484d;--rb-black:#050506;--rb-black-line:#9aa1ab;--rb-hl:#ffc53d}
+.rb-wrap{max-width:1180px;margin:0 auto}
+.rb-wrap .btn[disabled]{opacity:.45;cursor:not-allowed}
+.rb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.rb-stats div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.rb-stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.rb-stats span{color:var(--muted);font-size:13px}
+.rb-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.rb-chip{border:1px dashed var(--border);background:transparent;border-radius:999px;padding:4px 11px;font:650 13px ui-monospace,SFMono-Regular,monospace;color:var(--faint);min-height:34px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.rb-chip.seen{border-style:solid;color:var(--ink);background:var(--surface)}
+.rb-chip small{font-weight:500;font-size:11px;color:var(--muted)}
+.rb-chip.good{box-shadow:inset 0 -3px 0 var(--ok)}.rb-chip.mid{box-shadow:inset 0 -3px 0 var(--accent2)}.rb-chip.low{box-shadow:inset 0 -3px 0 var(--rb-red)}
+.rb-note{font-size:13px;color:var(--muted)}.rb-note .link{font-size:13px;padding:2px;min-height:0;cursor:pointer}
+.rb-modes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.rb-modes button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer}
+.rb-modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.rb-bar input[type=number],.rb-bar select{min-height:44px;border-radius:12px;border:1px solid var(--border);padding:0 12px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
+.rb-bar input[type=number]{width:120px}
+.rb-bar .sep{width:1px;height:28px;background:var(--border);margin:0 4px}
+.rb-bar.sub{font-size:14px;color:var(--muted)}
+.rb-bar.exam{background:var(--accent-soft);padding:8px 12px;border-radius:12px;color:var(--ink)}
+.rb-lbl{font-size:14px;color:var(--muted)}
+.rb-hint{font-size:13px;color:var(--faint)}
+.rb-tg{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-right:10px;cursor:pointer}
+.rb-task{margin:0 0 10px;font-size:15.5px}
+.rb-stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:960px){.rb-stage{grid-template-columns:minmax(0,1fr)}}
+.rb-stage[hidden]{display:none}
+.rb-board{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;min-height:250px;position:relative;overflow-x:auto}
+#rbSvg{width:100%;height:auto;display:block;margin:0 auto;min-width:300px}
+#rbEmpty{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);pointer-events:none}
+#rbEmpty[hidden]{display:none}
+.rb-legend{font-size:13px;color:var(--muted);display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.rb-legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px;box-sizing:border-box}
+#rbSvg g.nd{transition:transform var(--rbdur) ease,opacity .3s;cursor:pointer}
+#rbSvg g.nl{transition:transform var(--rbdur) ease,opacity .3s}
+#rbSvg path.ed{stroke:var(--line);stroke-width:2;fill:none;transition:d var(--rbdur) ease,opacity .3s}
+#rbSvg path.ed.nil{stroke-dasharray:3 3;opacity:.55}
+#rbSvg path.ed.rr{stroke:var(--rb-red);stroke-width:4;stroke-dasharray:7 4}
+#rbSvg .nd circle{stroke-width:2.5;transition:fill .35s,stroke .35s}
+#rbSvg .nd.red circle{fill:var(--rb-red);stroke:var(--rb-red)}
+#rbSvg .nd.blk circle{fill:var(--rb-black);stroke:var(--rb-black-line)}
+#rbSvg .nd.bad circle{stroke-dasharray:4 3}
+#rbSvg .nd.chg circle{stroke:var(--rb-hl);stroke-width:5;stroke-dasharray:none}
+#rbSvg .nd.sel circle{stroke:var(--accent);stroke-width:5;stroke-dasharray:5 3}
+#rbSvg .nd:focus{outline:none}#rbSvg .nd:focus-visible circle{stroke:var(--accent);stroke-width:5}
+#rbSvg text.k{fill:#fff;font:700 15px system-ui,sans-serif;pointer-events:none}
+#rbSvg text.role{fill:var(--accent);font:750 13px system-ui,sans-serif;paint-order:stroke;stroke:var(--surface);stroke-width:4px;pointer-events:none}
+#rbSvg text.bh{fill:var(--muted);font:600 11px system-ui,sans-serif;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+#rbSvg text.bh.off{fill:var(--rb-red)}
+#rbSvg .nl rect{fill:var(--rb-black);stroke:var(--rb-black-line);stroke-width:1}
+#rbSvg .nl text.nk{fill:#fff;font:650 9px system-ui,sans-serif}
+#rbSvg .nl.hasrole rect{stroke:var(--rb-hl);stroke-width:3}
+.rb-side h4,#rbBottom h4{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:650}
+.rb-cap{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--faint);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.rb-cap.k-detect{border-left-color:var(--accent2)}.rb-cap.k-apply{border-left-color:var(--rb-hl)}.rb-cap.k-bst{border-left-color:var(--accent)}.rb-cap.k-end{border-left-color:var(--ok)}
+.rb-cap h3{margin:6px 0;font-size:18px;line-height:1.3}.rb-cap p{margin:0 0 6px;font-size:15px;line-height:1.55}
+.rb-kind{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.rb-code{display:inline-block;font:700 14px ui-monospace,SFMono-Regular,monospace;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px;margin-right:8px;border:0}
+.rb-code.sm{font-size:12px;padding:1px 6px;margin:0 2px}.rb-code.y{background:var(--ok);color:#fff}.rb-code.n{background:var(--rb-red);color:#fff}
+button.rb-code{cursor:pointer;min-height:30px}
+.rb-rules{list-style:none;padding:0;margin:0 0 12px}
+.rb-rules li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--border);font-size:14px;line-height:1.4}
+.rb-rules li>span{font-weight:800;width:16px;flex:none}.rb-rules li.ok>span{color:var(--ok)}.rb-rules li.no>span{color:var(--rb-red)}
+.rb-rules small{display:block;color:var(--muted)}
+.rb-pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.rb-pbar .btn{min-width:48px;justify-content:center}
+.rb-cnt{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.rb-speed{font-size:13px;color:var(--muted);margin-left:auto}.rb-speed select{font:inherit;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);min-height:32px}
+.rb-dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.rb-dots .dot{min-width:16px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--box);font:700 11px ui-monospace,monospace;color:var(--muted);padding:0 6px;cursor:pointer}
+.rb-dots .dot.k-detect{background:color-mix(in srgb,var(--accent2) 22%,var(--box));color:var(--ink)}
+.rb-dots .dot.k-apply{background:color-mix(in srgb,var(--rb-hl) 22%,var(--box))}
+.rb-dots .dot.on{outline:2px solid var(--accent);outline-offset:1px}
+.rb-ask{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.rb-ask h4{margin:0 0 10px;font-size:16px;color:var(--ink)}
+.rb-ask p.y{color:var(--ok);font-weight:600}.rb-ask p.n{color:var(--rb-red);font-weight:600}
+.rb-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.rb-opts .btn{flex-direction:column;align-items:flex-start;gap:2px;border-radius:12px;padding:8px 12px;text-align:left;min-height:58px}
+.rb-opts small{font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.rb-wrap .btn.right{border-color:var(--ok);background:var(--ok-soft)}
+.rb-wrap .btn.wrong{border-color:var(--rb-red);background:color-mix(in srgb,var(--rb-red) 14%,var(--surface))}
+.rb-wrap .btn.ok{border-color:var(--ok);color:var(--ok)}
+.rb-tools .btn{margin:0 6px 6px 0}.rb-tools-row{margin-top:6px}
+.rb-selinfo{font-size:14px;color:var(--muted);margin-bottom:8px}
+.rb-hintbox{background:var(--accent-soft);padding:8px 12px;border-radius:10px;font-size:14px}
+.rb-msg{background:var(--box);padding:8px 12px;border-radius:10px}
+.rb-retos{list-style:none;padding:0;counter-reset:r}
+.rb-retos li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--border);counter-increment:r}
+.rb-retos li>div{flex:1 1 300px}.rb-retos li>div::before{content:counter(r) ". ";font-weight:700;color:var(--muted)}
+.rb-retos li.done>div::before{content:"✓ ";color:var(--ok)}
+.rb-retos small{display:block;color:var(--muted);font-size:13px}
+.rb-hist{font-size:14px;color:var(--muted);padding-left:20px;max-height:220px;overflow:auto}
+.rb-sheet td,.rb-sheet th{vertical-align:top;font-size:14.5px}
+.rb-r{color:var(--rb-red);font-weight:700}
+.rb-wrap kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--box)}
+.rb-open{margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -373,6 +472,7 @@ dialog.player{overflow:auto}
       <button role="tab" id="tab-ruta" aria-controls="p-ruta" data-tab="ruta">Ruta</button>
       <button role="tab" id="tab-temario" aria-controls="p-temario" data-tab="temario">Temario</button>
       <button role="tab" id="tab-linux" aria-controls="p-linux" data-tab="linux">Linux</button>
+      <button role="tab" id="tab-rbt" aria-controls="p-rbt" data-tab="rbt" title="Laboratorio interactivo del árbol rojo-negro">Árbol RN 🔬</button>
       <button role="tab" id="tab-win" aria-controls="p-win" data-tab="win">Windows</button>
       <button role="tab" id="tab-vm" aria-controls="p-vm" data-tab="vm">VMware</button>
       <button role="tab" id="tab-k8s" aria-controls="p-k8s" data-tab="k8s">Docker y K8s</button>
@@ -402,6 +502,39 @@ dialog.player{overflow:auto}
   <h2>El camino</h2>
   <p style="color:var(--muted);font-size:15px">Un día por bloque. ✓ = hecho, ▶ = lo que toca. Un quiz cuenta como hecho al sacar 70 % o más.</p>
   <ol class="path" id="path"></ol>
+</div>
+</section>
+
+<!-- ================= LABORATORIO ÁRBOL ROJO-NEGRO ================= -->
+<section class="panel" id="p-rbt" role="tabpanel" aria-labelledby="tab-rbt">
+<div class="rb-wrap">
+  <h1>Laboratorio: árbol rojo-negro</h1>
+  <p class="lead">Aquí experimentas: insertas, borras y ves cada caso paso a paso (con rotaciones animadas). También puedes predecir qué caso toca o arreglar tú el árbol con colores y rotaciones. Usa los mismos nombres que la tarjeta de Linux: I0–I4, R1–R4 y D0–D4. Tu avance se guarda solo en este navegador.</p>
+  <div id="rbProg"></div>
+  <div class="rb-modes" role="group" aria-label="Modo del laboratorio">
+    <button type="button" data-mode="explore">🔬 Explorar</button>
+    <button type="button" data-mode="retos">🎯 Retos guiados</button>
+    <button type="button" data-mode="predict">🤔 Predice el caso</button>
+    <button type="button" data-mode="fix">🛠️ Arréglalo tú</button>
+    <button type="button" data-mode="rules">📋 Chuleta de casos</button>
+  </div>
+  <div id="rbTop"></div>
+  <div class="rb-stage">
+    <div>
+      <div class="rb-board">
+        <svg id="rbSvg" viewBox="0 0 320 150" role="img" aria-label="Árbol rojo-negro"></svg>
+        <div id="rbEmpty">Árbol vacío</div>
+        <div class="rb-legend"><span><i style="background:var(--rb-red)"></i>rojo</span><span><i style="background:var(--rb-black);border:1px solid var(--rb-black-line)"></i>negro</span><span><i style="background:var(--rb-black);border-radius:3px;border:1px solid var(--rb-black-line)"></i>NIL (cuenta como negro)</span><span><i style="border:3px solid var(--rb-hl)"></i>cambió en este paso</span><span><i style="border:2px dashed var(--rb-red);border-radius:2px;height:4px;width:18px"></i>rojo bajo rojo</span></div>
+      </div>
+      <div id="rbPlayer"></div>
+    </div>
+    <aside class="rb-side">
+      <div id="rbAsk"></div>
+      <div id="rbCase"></div>
+      <div id="rbRules"></div>
+    </aside>
+  </div>
+  <div id="rbBottom"></div>
 </div>
 </section>
 
@@ -464,7 +597,7 @@ dialog.player{overflow:auto}
 <section class="panel" id="p-linux" role="tabpanel" aria-labelledby="tab-linux" data-block="linux">
   <div class="layout"><nav class="toc" aria-label="Conceptos de Linux"></nav><div class="content"><div class="toc-mobile"></div>
 <h2 class="block-title">Linux por dentro</h2>
-<p class="block-intro">Fuente: «LINUX POR DENTRO» (99 págs.) y las 4 preguntas de Linux de «Preguntas preentaciones» (PP#L1–L4). Primero va el Nivel 1: CFS y el árbol rojo-negro, que salen en una pregunta directa con 3 incisos y valen ~2 h. Luego el Nivel 2 (BSS, buddy y journaling, un hueco o pregunta corta cada uno). Al final, el resto en una lista compacta. En los árboles, <strong>N</strong> = negro (relleno oscuro) y <strong>R</strong> = rojo (borde de color). Un NIL siempre cuenta como negro.</p>
+<p class="block-intro">Fuente: «LINUX POR DENTRO» (99 págs.) y las 4 preguntas de Linux de «Preguntas preentaciones» (PP#L1–L4). Primero va el Nivel 1: CFS y el árbol rojo-negro, que salen en una pregunta directa con 3 incisos y valen ~2 h. Luego el Nivel 2 (BSS, buddy y journaling, un hueco o pregunta corta cada uno). Al final, el resto en una lista compacta. En los árboles, los nodos van con su color real: <span style="color:var(--rb-red);font-weight:700">● rojo</span> y ● negro (además la etiqueta dice <strong>R</strong> o <strong>N</strong>); el borde amarillo marca lo que cambió. Un NIL siempre cuenta como negro. Para experimentar, abre la pestaña <a href="#rbt">Árbol RN 🔬</a>.</p>
 
 <!-- ===================== NIVEL 1 ===================== -->
 
@@ -486,13 +619,13 @@ dialog.player{overflow:auto}
       <line x1="80" y1="95" x2="115" y2="155" stroke="var(--line)"/>
       <line x1="220" y1="95" x2="185" y2="155" stroke="var(--line)"/>
       <line x1="220" y1="95" x2="255" y2="155" stroke="var(--line)"/>
-      <circle cx="150" cy="35" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="150" y="40" text-anchor="middle" font-size="12" fill="var(--box)">26N</text>
-      <circle cx="80" cy="95" r="17" fill="var(--box)" stroke="var(--accent)" stroke-width="3"/><text x="80" y="100" text-anchor="middle" font-size="12" fill="var(--ink)">10R</text>
-      <circle cx="220" cy="95" r="17" fill="var(--box)" stroke="var(--accent)" stroke-width="3"/><text x="220" y="100" text-anchor="middle" font-size="12" fill="var(--ink)">35R</text>
-      <circle cx="45" cy="155" r="17" fill="var(--ink)" stroke="var(--accent2)" stroke-width="4"/><text x="45" y="160" text-anchor="middle" font-size="12" fill="var(--box)">3N</text>
-      <circle cx="115" cy="155" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="115" y="160" text-anchor="middle" font-size="12" fill="var(--box)">18N</text>
-      <circle cx="185" cy="155" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="185" y="160" text-anchor="middle" font-size="12" fill="var(--box)">30N</text>
-      <circle cx="255" cy="155" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="255" y="160" text-anchor="middle" font-size="12" fill="var(--box)">47N</text>
+      <circle cx="150" cy="35" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="150" y="40" text-anchor="middle" font-size="12" fill="#fff">26N</text>
+      <circle cx="80" cy="95" r="17" fill="var(--rb-red)" stroke="var(--rb-red)" stroke-width="3"/><text x="80" y="100" text-anchor="middle" font-size="12" fill="#fff">10R</text>
+      <circle cx="220" cy="95" r="17" fill="var(--rb-red)" stroke="var(--rb-red)" stroke-width="3"/><text x="220" y="100" text-anchor="middle" font-size="12" fill="#fff">35R</text>
+      <circle cx="45" cy="155" r="17" fill="var(--rb-black)" stroke="var(--rb-hl)" stroke-width="4"/><text x="45" y="160" text-anchor="middle" font-size="12" fill="#fff">3N</text>
+      <circle cx="115" cy="155" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="115" y="160" text-anchor="middle" font-size="12" fill="#fff">18N</text>
+      <circle cx="185" cy="155" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="185" y="160" text-anchor="middle" font-size="12" fill="#fff">30N</text>
+      <circle cx="255" cy="155" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="255" y="160" text-anchor="middle" font-size="12" fill="#fff">47N</text>
       <text x="20" y="200" font-size="12" fill="var(--ink)">Más a la izquierda = menor vruntime → corre</text>
       <rect x="340" y="15" width="260" height="46" rx="6" fill="var(--box)" stroke="var(--line)"/>
       <text x="352" y="43" font-size="13" fill="var(--ink)">1 · Elegir: el nodo de más a la izq.</text>
@@ -540,10 +673,10 @@ dialog.player{overflow:auto}
       <line x1="110" y1="45" x2="55" y2="105" stroke="var(--line)"/>
       <line x1="110" y1="45" x2="165" y2="105" stroke="var(--line)"/>
       <line x1="165" y1="105" x2="220" y2="165" stroke="var(--accent2)" stroke-width="3"/>
-      <circle cx="110" cy="45" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="110" y="50" text-anchor="middle" font-size="12" fill="var(--box)">10N</text>
-      <rect x="35" y="95" width="40" height="22" fill="var(--ink)" stroke="var(--line)"/><text x="55" y="111" text-anchor="middle" font-size="12" fill="var(--box)">NIL</text>
-      <circle cx="165" cy="105" r="17" fill="var(--box)" stroke="var(--accent)" stroke-width="3"/><text x="165" y="110" text-anchor="middle" font-size="12" fill="var(--ink)">18R</text>
-      <circle cx="220" cy="165" r="17" fill="var(--box)" stroke="var(--accent)" stroke-width="3"/><text x="220" y="170" text-anchor="middle" font-size="12" fill="var(--ink)">20R</text>
+      <circle cx="110" cy="45" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="110" y="50" text-anchor="middle" font-size="12" fill="#fff">10N</text>
+      <rect x="35" y="95" width="40" height="22" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="55" y="111" text-anchor="middle" font-size="12" fill="#fff">NIL</text>
+      <circle cx="165" cy="105" r="17" fill="var(--rb-red)" stroke="var(--rb-red)" stroke-width="3"/><text x="165" y="110" text-anchor="middle" font-size="12" fill="#fff">18R</text>
+      <circle cx="220" cy="165" r="17" fill="var(--rb-red)" stroke="var(--rb-red)" stroke-width="3"/><text x="220" y="170" text-anchor="middle" font-size="12" fill="#fff">20R</text>
       <text x="135" y="30" font-size="12" fill="var(--accent2)">G</text>
       <text x="20" y="90" font-size="12" fill="var(--accent2)">U (negro)</text>
       <text x="190" y="100" font-size="12" fill="var(--accent2)">P</text>
@@ -554,9 +687,9 @@ dialog.player{overflow:auto}
       <text x="330" y="128" text-anchor="middle" font-size="12" fill="var(--ink)">rotar izq. en 10</text>
       <line x1="490" y1="55" x2="430" y2="125" stroke="var(--line)"/>
       <line x1="490" y1="55" x2="550" y2="125" stroke="var(--line)"/>
-      <circle cx="490" cy="55" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="490" y="60" text-anchor="middle" font-size="12" fill="var(--box)">18N</text>
-      <circle cx="430" cy="125" r="17" fill="var(--box)" stroke="var(--accent2)" stroke-width="4"/><text x="430" y="130" text-anchor="middle" font-size="12" fill="var(--ink)">10R</text>
-      <circle cx="550" cy="125" r="17" fill="var(--box)" stroke="var(--accent)" stroke-width="3"/><text x="550" y="130" text-anchor="middle" font-size="12" fill="var(--ink)">20R</text>
+      <circle cx="490" cy="55" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="490" y="60" text-anchor="middle" font-size="12" fill="#fff">18N</text>
+      <circle cx="430" cy="125" r="17" fill="var(--rb-red)" stroke="var(--rb-hl)" stroke-width="4"/><text x="430" y="130" text-anchor="middle" font-size="12" fill="#fff">10R</text>
+      <circle cx="550" cy="125" r="17" fill="var(--rb-red)" stroke="var(--rb-red)" stroke-width="3"/><text x="550" y="130" text-anchor="middle" font-size="12" fill="#fff">20R</text>
       <text x="400" y="180" font-size="12" fill="var(--ink)">Cuelga de 26N; 35R, 30N y 47N no cambian.</text>
       <text x="400" y="200" font-size="12" fill="var(--ink)">El nodo de más a la izquierda es 10 → corre (PP#L4c)</text>
     </svg>
@@ -579,6 +712,7 @@ dialog.player{overflow:auto}
   </ul>
   <details class="model"><summary>Respuesta modelo de examen</summary><p>(PP#L4b, después de sacar el 3) El 20 se inserta como en un BST: 20 &lt; 26 → izquierda; 20 &gt; 10 → derecha; 20 &gt; 18 → derecha. Queda como hijo derecho de 18 y se pinta de rojo. Su padre P = 18 es rojo, así que hay rojo-rojo (falla la regla 3). El abuelo es G = 10 (negro) y el tío U es el NIL izquierdo de 10, que cuenta como negro. G, P y N están en línea (derecha-derecha), así que es el caso I4: se pinta 18 de negro y 10 de rojo, y se rota a la izquierda en 10. Queda 18 (negro) con hijos 10 y 20 (rojos), colgando de 26. Las alturas negras se conservan y termina con una sola rotación.</p></details>
   <div class="exam">Preguntas: <span class="qref">PP#L4b</span></div>
+  <p class="rb-open"><a class="btn primary" href="#rbt">🔬 Pruébalo en el laboratorio interactivo (paso a paso, predice, arréglalo tú)</a></p>
   <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Por qué el nodo nuevo entra rojo y no negro? (¿Qué regla rompería un negro?)</li><li>¿Por qué I2 sube el problema y no lo resuelve, mientras que I4 termina en el acto?</li><li>Si en vez de 20 se insertara 15 (hijo izquierdo de 18), ¿qué casos se aplicarían y cómo quedaría el árbol?</li></ol></details>
 </article>
 
@@ -598,11 +732,11 @@ dialog.player{overflow:auto}
       <line x1="150" y1="35" x2="215" y2="95" stroke="var(--line)"/>
       <line x1="85" y1="95" x2="50" y2="155" stroke="var(--accent2)" stroke-dasharray="4 3"/>
       <line x1="85" y1="95" x2="120" y2="155" stroke="var(--line)"/>
-      <circle cx="150" cy="35" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="150" y="40" text-anchor="middle" font-size="12" fill="var(--box)">26N</text>
-      <circle cx="85" cy="95" r="17" fill="var(--box)" stroke="var(--accent)" stroke-width="3"/><text x="85" y="100" text-anchor="middle" font-size="12" fill="var(--ink)">10R</text>
-      <circle cx="215" cy="95" r="17" fill="var(--box)" stroke="var(--accent)" stroke-width="3"/><text x="215" y="100" text-anchor="middle" font-size="12" fill="var(--ink)">35R</text>
-      <circle cx="50" cy="155" r="17" fill="var(--ink)" stroke="var(--accent2)" stroke-width="4" stroke-dasharray="4 3"/><text x="50" y="160" text-anchor="middle" font-size="12" fill="var(--box)">3N</text>
-      <circle cx="120" cy="155" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="120" y="160" text-anchor="middle" font-size="12" fill="var(--box)">18N</text>
+      <circle cx="150" cy="35" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="150" y="40" text-anchor="middle" font-size="12" fill="#fff">26N</text>
+      <circle cx="85" cy="95" r="17" fill="var(--rb-red)" stroke="var(--rb-red)" stroke-width="3"/><text x="85" y="100" text-anchor="middle" font-size="12" fill="#fff">10R</text>
+      <circle cx="215" cy="95" r="17" fill="var(--rb-red)" stroke="var(--rb-red)" stroke-width="3"/><text x="215" y="100" text-anchor="middle" font-size="12" fill="#fff">35R</text>
+      <circle cx="50" cy="155" r="17" fill="var(--rb-black)" stroke="var(--rb-hl)" stroke-width="4" stroke-dasharray="4 3"/><text x="50" y="160" text-anchor="middle" font-size="12" fill="#fff">3N</text>
+      <circle cx="120" cy="155" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="120" y="160" text-anchor="middle" font-size="12" fill="#fff">18N</text>
       <text x="20" y="195" font-size="12" fill="var(--ink)">y = 3: negro, sin hijos, no raíz → R4</text>
       <text x="20" y="213" font-size="12" fill="var(--ink)">P = 10 (R), S = 18 (N), C = F = NIL (N)</text>
       <text x="215" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">(30N, 47N)</text>
@@ -612,11 +746,11 @@ dialog.player{overflow:auto}
       <line x1="490" y1="35" x2="555" y2="95" stroke="var(--line)"/>
       <line x1="425" y1="95" x2="390" y2="155" stroke="var(--line)"/>
       <line x1="425" y1="95" x2="460" y2="155" stroke="var(--line)"/>
-      <circle cx="490" cy="35" r="17" fill="var(--ink)" stroke="var(--line)"/><text x="490" y="40" text-anchor="middle" font-size="12" fill="var(--box)">26N</text>
-      <circle cx="425" cy="95" r="17" fill="var(--ink)" stroke="var(--accent2)" stroke-width="4"/><text x="425" y="100" text-anchor="middle" font-size="12" fill="var(--box)">10N</text>
-      <circle cx="555" cy="95" r="17" fill="var(--box)" stroke="var(--accent)" stroke-width="3"/><text x="555" y="100" text-anchor="middle" font-size="12" fill="var(--ink)">35R</text>
-      <rect x="370" y="145" width="40" height="22" fill="var(--ink)" stroke="var(--line)"/><text x="390" y="161" text-anchor="middle" font-size="12" fill="var(--box)">x</text>
-      <circle cx="460" cy="155" r="17" fill="var(--box)" stroke="var(--accent2)" stroke-width="4"/><text x="460" y="160" text-anchor="middle" font-size="12" fill="var(--ink)">18R</text>
+      <circle cx="490" cy="35" r="17" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="490" y="40" text-anchor="middle" font-size="12" fill="#fff">26N</text>
+      <circle cx="425" cy="95" r="17" fill="var(--rb-black)" stroke="var(--rb-hl)" stroke-width="4"/><text x="425" y="100" text-anchor="middle" font-size="12" fill="#fff">10N</text>
+      <circle cx="555" cy="95" r="17" fill="var(--rb-red)" stroke="var(--rb-red)" stroke-width="3"/><text x="555" y="100" text-anchor="middle" font-size="12" fill="#fff">35R</text>
+      <rect x="370" y="145" width="40" height="22" fill="var(--rb-black)" stroke="var(--rb-black-line)"/><text x="390" y="161" text-anchor="middle" font-size="12" fill="#fff">x</text>
+      <circle cx="460" cy="155" r="17" fill="var(--rb-red)" stroke="var(--rb-hl)" stroke-width="4"/><text x="460" y="160" text-anchor="middle" font-size="12" fill="#fff">18R</text>
       <text x="370" y="200" font-size="12" fill="var(--ink)">S (18): N → R · P (10): R → N. Fin.</text>
       <text x="555" y="140" text-anchor="middle" font-size="12" fill="var(--ink)">(30N, 47N)</text>
     </svg>
@@ -641,6 +775,7 @@ dialog.player{overflow:auto}
   </ul>
   <details class="model"><summary>Respuesta modelo de examen</summary><p>(PP#L4a) El nodo 3 es hoja (sus dos hijos son NIL), así que y = 3. Es negro, no tiene hijos y no es la raíz: caso R4. Al quitarlo queda un NIL, x, con un negro de menos (Δ(10) = 1 − 2 = −1). Alrededor de x: P = 10 (rojo), S = 18 (negro), y sus hijos C y F son NIL, que cuentan como negros. Como S, C y F son negros y P es rojo, se aplica D2a: 18 pasa a rojo (los dos lados de 10 quedan iguales) y 10 pasa a negro (se devuelve el negro que faltaba). La altura negra de 10 no cambia, así que el árbol queda válido sin rotaciones: 26N; 10N (con hijo derecho 18R); 35R (con 30N y 47N).</p></details>
   <div class="exam">Preguntas: <span class="qref">PP#L4a</span></div>
+  <p class="rb-open"><a class="btn primary" href="#rbt">🔬 Pruébalo en el laboratorio interactivo (paso a paso, predice, arréglalo tú)</a></p>
   <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Por qué borrar un nodo rojo nunca necesita arreglo?</li><li>En R2, ¿por qué el único hijo de un negro siempre es rojo?</li><li>Si en PP#L4 el 10 hubiera sido negro (y 35 también, para que el árbol fuera válido), ¿qué caso seguiría después de pintar 18 de rojo y a dónde subiría el déficit?</li></ol></details>
 </article>
 
@@ -2703,14 +2838,14 @@ function startClock(){clearInterval(clockInt);const c=$("#plClock");c.textConten
 
 function head(n,i,label){$("#plTitle").textContent=R.title;$("#plCnt").textContent=label||(i+1)+" / "+n;$("#plBar").style.width=Math.round(i/n*100)+"%";}
 
-/* árbol rojo-negro: [valor,"b"|"r",izq,der] — negro = círculo relleno, rojo = anillo grueso (forma, no solo color) */
+/* árbol rojo-negro: [valor,"b"|"r",izq,der] — nodos con su color real (rojo/negro) y la clave en blanco */
 function drawRB(t){if(!t)return "";const nodes=[];let k=0;
   (function walk(n,d){if(!n)return;walk(n[2],d+1);nodes.push({v:n[0],c:n[1],d,x:k++,n});walk(n[3],d+1);})(t,0);
   const W=Math.max(320,nodes.length*52),H=(Math.max(...nodes.map(n=>n.d))+1)*62+20,X=n=>26+n.x*(W-52)/Math.max(1,nodes.length-1),Y=n=>30+n.d*62;
   const pos=new Map(nodes.map(o=>[o.n,o]));let e="",c="";
   nodes.forEach(o=>[o.n[2],o.n[3]].forEach(ch=>{if(ch){const p=pos.get(ch);e+="<line x1='"+X(o)+"' y1='"+Y(o)+"' x2='"+X(p)+"' y2='"+Y(p)+"' stroke='var(--line)' stroke-width='1.5'/>";}}));
-  nodes.forEach(o=>{const b=o.c==="b";c+="<circle cx='"+X(o)+"' cy='"+Y(o)+"' r='19' fill='"+(b?"var(--ink)":"var(--surface)")+"' stroke='"+(b?"var(--ink)":"var(--accent2)")+"' stroke-width='"+(b?2:4)+"'/><text x='"+X(o)+"' y='"+(Y(o)+5)+"' text-anchor='middle' fill='"+(b?"var(--bg)":"var(--accent2)")+"'>"+esc(o.v)+"</text>";});
-  return "<svg class='rbt' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='Árbol: "+nodes.map(o=>o.v+(o.c==="b"?" negro":" rojo")).join(", ")+"'>"+e+c+"</svg><div style='font-size:13px;color:var(--muted);text-align:center'>● relleno = negro · ◯ anillo grueso = rojo</div>";}
+  nodes.forEach(o=>{const b=o.c==="b";c+="<circle cx='"+X(o)+"' cy='"+Y(o)+"' r='19' fill='"+(b?"var(--rb-black)":"var(--rb-red)")+"' stroke='"+(b?"var(--rb-black-line)":"var(--rb-red)")+"' stroke-width='2'/><text x='"+X(o)+"' y='"+(Y(o)+5)+"' text-anchor='middle' fill='#fff'>"+esc(o.v)+"</text>";});
+  return "<svg class='rbt' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='Árbol: "+nodes.map(o=>o.v+(o.c==="b"?" negro":" rojo")).join(", ")+"'>"+e+c+"</svg><div style='font-size:13px;color:var(--muted);text-align:center'><span style='color:var(--rb-red)'>●</span> rojo · ● negro · un NIL cuenta como negro</div>";}
 
 function perm(q,key,n){const k=q.id+key;if(!R.perm[k]){let p=[...Array(n).keys()];
     const fixed=key==="o"&&q.options&&q.options.some(o=>/(todas|ninguna) las anteriores|ambas|a y b/i.test(o));R.perm[k]=fixed?p:shuffle(p);}return R.perm[k];}
@@ -3009,5 +3144,483 @@ window.addEventListener("hashchange",()=>{if(/^#(ruta|test)$/.test(location.hash
 })();
 </script>
 
+<script>
+/* Laboratorio del árbol rojo-negro (independiente del resto; guarda en localStorage "estudio.rbt.v1") */
+(function(){
+"use strict";
+/* ===== núcleo del árbol rojo-negro (puro, sin DOM) ===== */
+let NID=1;
+const col=n=>n?n.c:"B";
+function mk(k,c){return {id:NID++,k,c,l:null,r:null,p:null};}
+function fromSpec(s,p){if(!s)return null;const n=mk(s[0],s[1].toUpperCase());n.p=p||null;n.l=fromSpec(s[2],n);n.r=fromSpec(s[3],n);return n;}
+function snap(n){return n?{id:n.id,k:n.k,c:n.c,l:snap(n.l),r:snap(n.r)}:null;}
+function unsnap(s,p){if(!s)return null;const n={id:s.id,k:s.k,c:s.c,p:p||null,l:null,r:null};NID=Math.max(NID,s.id+1);n.l=unsnap(s.l,n);n.r=unsnap(s.r,n);return n;}
+const Tree=s=>({root:unsnap(s)});
+function sig(s){return s?"("+s.k+s.c+" "+sig(s.l)+" "+sig(s.r)+")":"·";}
+function keys(s,a){a=a||[];if(s){keys(s.l,a);a.push(s.k);keys(s.r,a);}return a;}
+function find(T,k){let n=T.root;while(n&&n.k!==k)n=k<n.k?n.l:n.r;return n;}
+function rotL(T,a){const b=a.r;a.r=b.l;if(b.l)b.l.p=a;b.p=a.p;if(!a.p)T.root=b;else if(a===a.p.l)a.p.l=b;else a.p.r=b;b.l=a;a.p=b;}
+function rotR(T,a){const b=a.l;a.l=b.r;if(b.r)b.r.p=a;b.p=a.p;if(!a.p)T.root=b;else if(a===a.p.r)a.p.r=b;else a.p.l=b;b.r=a;a.p=b;}
+function sideOf(n){return n.p&&n===n.p.l?"l":"r";}
+const LADO={l:"izquierdo",r:"derecho"};
+const nm=n=>n?String(n.k):"NIL";
+const cn=n=>n?(n.c==="R"?"rojo":"negro"):"negro (NIL)";
+
+/* validación: reglas 2, 3, 4 + orden BST */
+function validate(s){
+  const res={rootBlack:!s||s.c==="B",redRed:[],bhBad:[],bh:{},bst:true};
+  (function bh(n,lo,hi){if(!n)return 1;
+    if((lo!=null&&n.k<=lo)||(hi!=null&&n.k>=hi))res.bst=false;
+    const a=bh(n.l,lo,n.k),b=bh(n.r,n.k,hi);
+    if(n.c==="R"&&((n.l&&n.l.c==="R")||(n.r&&n.r.c==="R")))res.redRed.push(n.id);
+    if(a!==b)res.bhBad.push(n.id);
+    res.bh[n.id]={l:a,r:b};
+    return Math.max(a,b)+(n.c==="B"?1:0);})(s,null,null);
+  res.ok=res.rootBlack&&!res.redRed.length&&!res.bhBad.length&&res.bst;
+  return res;}
+
+/* grabadora de pasos */
+function Rec(T){const st=[];
+  const ref=(r)=>{if(!r)return null;if(r.nil)return "n"+(r.p?r.p.id+r.side:"root");return r.id;};
+  return {steps:st,
+    add(o){const roles={};(o.roles||[]).forEach(([r,lab])=>{const k=ref(r);if(k!=null)roles[k]=(roles[k]?roles[k]+"·":"")+lab;});
+      st.push({tree:snap(T.root),code:o.code||"",kind:o.kind||"info",title:o.title||"",text:o.text||"",roles,chg:(o.chg||[]).filter(Boolean).map(n=>n.id),ask:!!o.ask});}};}
+const NIL=(p,side)=>({nil:true,p,side});
+const roleNode=(n,p,side)=>n||NIL(p,side);
+
+/* ---------- inserción ---------- */
+function insertSteps(T,k,opt){opt=opt||{};const R=Rec(T);
+  let p=null,cur=T.root;const path=[];
+  while(cur){if(k===cur.k){R.add({code:"DUP",kind:"end",title:"La clave ya existe",text:k+" ya está en el árbol. Un árbol de búsqueda no repite claves."});return R.steps;}
+    path.push(k+(k<cur.k?" < ":" > ")+cur.k+" → "+(k<cur.k?"izq.":"der."));p=cur;cur=k<cur.k?cur.l:cur.r;}
+  const n=mk(k,"R");n.p=p;if(!p)T.root=n;else if(k<p.k)p.l=n;else p.r=n;
+  R.add({code:"BST",kind:"bst",title:"Paso BST: colocar "+k+" en rojo",roles:[[n,"N"]],chg:[n],
+    text:(p?path.join(" · ")+": se cuelga como hijo "+LADO[sideOf(n)]+" de "+p.k+".":"El árbol estaba vacío: "+k+" queda como raíz.")+" Todo nodo nuevo entra ROJO (así no cambia ninguna altura negra; solo puede romper la regla 2 o la 3)."});
+  if(opt.structuralOnly)return R.steps;
+  let N=n;
+  for(let guard=0;guard<200;guard++){
+    if(!N.p){
+      R.add({code:"I0",kind:"detect",ask:true,title:"I0 · N es la raíz",roles:[[N,"N"]],text:"N = "+N.k+" es la raíz. La regla 2 pide raíz negra → se pinta de negro."});
+      const was=N.c;N.c="B";
+      R.add({code:"I0",kind:"apply",title:"I0 aplicado · fin",roles:[[N,"N"]],chg:was==="R"?[N]:[],text:"La raíz "+N.k+" queda negra. Si venía de I2, esto suma 1 a la altura negra de TODO el árbol (es la única forma en que crece). Fin."});break;}
+    const P=N.p;
+    if(P.c==="B"){R.add({code:"I1",kind:"detect",ask:true,title:"I1 · el padre es negro · fin",roles:[[N,"N"],[P,"P"]],text:"P = "+P.k+" es negro, así que el rojo N = "+N.k+" no tiene padre rojo: no se rompe ninguna regla. No se hace nada. Fin."});break;}
+    const G=P.p,pl=P===G.l,U=pl?G.r:G.l,Ur=roleNode(U,G,pl?"r":"l");
+    if(col(U)==="R"){
+      R.add({code:"I2",kind:"detect",ask:true,title:"I2 · tío rojo → repintar",roles:[[N,"N"],[P,"P"],[G,"G"],[Ur,"U"]],
+        text:"Rojo bajo rojo: P = "+P.k+" y N = "+N.k+" (rompe la regla 3). El tío U = "+U.k+" es ROJO → caso I2: solo se repinta, no se rota."});
+      P.c="B";U.c="B";G.c="R";
+      R.add({code:"I2",kind:"apply",title:"I2 aplicado · el problema sube a G",roles:[[G,"N (antes G)"],[P,"P"],[U,"U"]],chg:[P,U,G],
+        text:"P ("+P.k+") y U ("+U.k+") → negro; G ("+G.k+") → rojo. Las alturas negras no cambian, pero ahora G puede tener padre rojo: N := G = "+G.k+" y se vuelve a revisar desde I0."});
+      N=G;continue;}
+    const inner=pl?N===P.r:N===P.l;
+    if(inner){
+      R.add({code:"I3",kind:"detect",ask:true,title:"I3 · tío negro y zigzag",roles:[[N,"N"],[P,"P"],[G,"G"],[Ur,"U"]],
+        text:"Rojo bajo rojo y el tío U = "+nm(U)+" es "+cn(U)+". N = "+N.k+" está «hacia adentro» (P es hijo "+LADO[pl?"l":"r"]+" y N hijo "+LADO[pl?"r":"l"]+") → I3: rotar en P hacia el lado de P ("+(pl?"izquierda":"derecha")+") para dejarlos en línea."});
+      if(pl)rotL(T,P);else rotR(T,P);
+      R.add({code:"I3",kind:"apply",title:"I3 aplicado · ahora están en línea",roles:[[P,"N"],[N,"P"],[G,"G"],[Ur,"U"]],chg:[N,P],
+        text:"Rotación "+(pl?"izquierda":"derecha")+" en "+P.k+": "+N.k+" sube y "+P.k+" baja. Se renombran: N = "+P.k+", P = "+N.k+". No se arregló nada todavía: siempre sigue I4."});
+      N=P;}
+    const P2=N.p,G2=P2.p,pl2=P2===G2.l,U2=pl2?G2.r:G2.l;
+    R.add({code:"I4",kind:"detect",ask:true,title:"I4 · tío negro y en línea",roles:[[N,"N"],[P2,"P"],[G2,"G"],[roleNode(U2,G2,pl2?"r":"l"),"U"]],
+      text:"G = "+G2.k+", P = "+P2.k+" y N = "+N.k+" están en línea ("+(pl2?"izquierda-izquierda":"derecha-derecha")+") y el tío U = "+nm(U2)+" es "+cn(U2)+" → I4: P → negro, G → rojo y rotar en G hacia "+(pl2?"la derecha":"la izquierda")+"."});
+    P2.c="B";G2.c="R";if(pl2)rotR(T,G2);else rotL(T,G2);
+    R.add({code:"I4",kind:"apply",title:"I4 aplicado · fin",roles:[[P2,"P"],[G2,"G"],[N,"N"]],chg:[P2,G2],
+      text:"Rotación "+(pl2?"derecha":"izquierda")+" en "+G2.k+": "+P2.k+" (ahora negro) sube a la cima con hijos rojos "+[G2.k,N.k].sort((a,b)=>a-b).join(" y ")+". La cima sigue negra, así que nada de arriba cambia. Fin."});
+    break;}
+  R.add({code:"OK",kind:"end",title:"Árbol válido",text:"Se cumplen las 4 reglas. Inserción: O(log n), a lo más 2 rotaciones."});
+  return R.steps;}
+
+/* ---------- borrado ---------- */
+function deleteSteps(T,k,opt){opt=opt||{};const R=Rec(T);
+  let z=T.root;const path=[];
+  while(z&&z.k!==k){path.push(k+(k<z.k?" < ":" > ")+z.k+" → "+(k<z.k?"izq.":"der."));z=k<z.k?z.l:z.r;}
+  if(!z){R.add({code:"NF",kind:"end",title:"No está",text:k+" no está en el árbol."});return R.steps;}
+  let y=z;
+  if(z.l&&z.r){y=z.r;while(y.l)y=y.l;
+    R.add({code:"P0",kind:"bst",title:"Paso 0 · z tiene 2 hijos → sucesor",roles:[[z,"z"],[y,"y"]],
+      text:(path.length?path.join(" · ")+"; ":"")+"z = "+z.k+" tiene 2 hijos, así que no se saca z: y := sucesor = la menor clave de su subárbol derecho = "+y.k+". Se copia "+y.k+" en z (z conserva su color) y el nodo que se saca es y."});
+    z.k=y.k;
+    R.add({code:"P0",kind:"bst",title:"Paso 0 · clave copiada",roles:[[z,"z (ya con "+y.k+")"],[y,"y (se va)"]],chg:[z],text:"z ahora dice "+z.k+" y conserva su color. Falta quitar y (que tiene 0 o 1 hijo)."});}
+  else R.add({code:"P0",kind:"bst",title:"Paso 0 · y := z",roles:[[z,"z = y"]],text:(path.length?path.join(" · ")+"; ":"")+"z = "+z.k+" tiene "+(z.l||z.r?"1 hijo":"0 hijos")+", así que y := z: se saca ese mismo nodo."});
+  const ch=y.l||y.r;
+  const cut=(n,rep)=>{if(rep)rep.p=n.p;if(!n.p)T.root=rep;else if(n===n.p.l)n.p.l=rep;else n.p.r=rep;};
+  if(y.c==="R"){
+    R.add({code:"R1",kind:"detect",ask:true,title:"R1 · y es rojo",roles:[[y,"y"]],text:"y = "+y.k+" es ROJO (y un rojo con 0/1 hijo no tiene hijos). Quitarlo no cambia ninguna altura negra → se quita sin más."});
+    cut(y,null);R.add({code:"R1",kind:"apply",title:"R1 aplicado · fin",text:"Se quitó "+y.k+". No hay que arreglar nada. Fin."});}
+  else if(ch){
+    R.add({code:"R2",kind:"detect",ask:true,title:"R2 · y negro con un hijo",roles:[[y,"y"],[ch,"hijo"]],text:"y = "+y.k+" es negro y tiene un solo hijo, "+ch.k+", que forzosamente es rojo (si fuera negro, el otro lado NIL tendría un negro menos). El hijo sube a su lugar y se pinta de negro."});
+    cut(y,ch);ch.c="B";R.add({code:"R2",kind:"apply",title:"R2 aplicado · fin",roles:[[ch,"hijo"]],chg:[ch],text:ch.k+" ocupa el lugar de "+y.k+" y queda negro: devuelve el negro que se perdió. Fin."});}
+  else if(!y.p){
+    R.add({code:"R3",kind:"detect",ask:true,title:"R3 · y es la raíz sola",roles:[[y,"y"]],text:"y = "+y.k+" es negro, sin hijos y es la raíz → el árbol queda vacío."});
+    cut(y,null);R.add({code:"R3",kind:"apply",title:"R3 aplicado · fin",text:"Árbol vacío. Fin."});}
+  else{
+    const P=y.p,sd=sideOf(y);
+    R.add({code:"R4",kind:"detect",ask:true,title:"R4 · y negro sin hijos (no raíz)",roles:[[y,"y"],[P,"P"]],
+      text:"y = "+y.k+" es NEGRO, sin hijos y no es la raíz. Al quitarlo, en su lugar queda un NIL, x, y los caminos por x tienen un negro menos (Δ = −1). Hay que arreglarlo mirando al HERMANO."});
+    P[sd]=null;
+    R.add({code:"R4",kind:"apply",title:"R4 aplicado · queda un déficit en x",roles:[[NIL(P,sd),"x (−1)"],[P,"P"]],
+      text:"Se quitó "+y.k+". x = NIL (hijo "+LADO[sd]+" de "+P.k+") tiene un negro de menos: falla la regla 4. Sigue el paso D."});
+    if(!opt.structuralOnly)fixDelete(T,R,null,P,sd);}
+  R.add({code:"OK",kind:"end",title:opt.structuralOnly?"Estructura lista":"Árbol válido",text:"Borrado: O(log n), a lo más 3 rotaciones (D1 → D3 → D4)."});
+  return R.steps;}
+
+function fixDelete(T,R,x,P,sd){
+  for(let guard=0;guard<200;guard++){
+    if(x&&!x.p){R.add({code:"D0",kind:"detect",ask:true,title:"D0 · x es la raíz · fin",roles:[[x,"x"]],text:"El déficit subió hasta la raíz, x = "+x.k+". Quitarle un negro a la raíz se lo quita a TODOS los caminos por igual: la regla 4 vuelve a cumplirse. Fin."});return;}
+    const xr=roleNode(x,P,sd),toL=sd==="l";
+    let S=toL?P.r:P.l;
+    if(S.c==="R"){
+      R.add({code:"D1",kind:"detect",ask:true,title:"D1 · hermano rojo",roles:[[xr,"x"],[P,"P"],[S,"S"]],
+        text:"El hermano S = "+S.k+" es ROJO → D1: S → negro, P → rojo y rotar en P hacia el lado de x ("+(toL?"izquierda":"derecha")+"). No arregla nada; solo deja a x con un hermano negro."});
+      S.c="B";P.c="R";if(toL)rotL(T,P);else rotR(T,P);
+      const S2=toL?P.r:P.l;
+      R.add({code:"D1",kind:"apply",title:"D1 aplicado · nuevo hermano",roles:[[xr,"x"],[P,"P"],[S2,"S (nuevo)"]],chg:[S,P],
+        text:"Rotación "+(toL?"izquierda":"derecha")+" en "+P.k+". Ahora el hermano de x es "+S2.k+" (negro). Se sigue con D2, D3 o D4."});
+      S=S2;}
+    let C=toL?S.l:S.r,F=toL?S.r:S.l;
+    const base=[[xr,"x"],[P,"P"],[S,"S"],[roleNode(C,S,toL?"l":"r"),"C"],[roleNode(F,S,toL?"r":"l"),"F"]];
+    if(col(C)==="B"&&col(F)==="B"){
+      if(P.c==="R"){
+        R.add({code:"D2a",kind:"detect",ask:true,title:"D2a · S, C y F negros, P rojo",roles:base,
+          text:"S = "+S.k+" negro y sus hijos C = "+nm(C)+", F = "+nm(F)+" negros. P = "+P.k+" es ROJO → D2a: S → rojo (iguala los dos lados de P) y P → negro (devuelve el negro que faltaba)."});
+        S.c="R";P.c="B";
+        R.add({code:"D2a",kind:"apply",title:"D2a aplicado · fin",roles:[[xr,"x"],[P,"P"],[S,"S"]],chg:[S,P],text:"S ("+S.k+") rojo, P ("+P.k+") negro. La altura negra de P queda igual que antes del borrado. Fin, sin rotar."});
+        return;}
+      R.add({code:"D2b",kind:"detect",ask:true,title:"D2b · S, C, F y P negros",roles:base,
+        text:"S = "+S.k+" negro, C = "+nm(C)+" y F = "+nm(F)+" negros, y P = "+P.k+" también NEGRO → D2b: S → rojo. Así los dos lados de P quedan iguales, pero P entero tiene un negro menos: el déficit sube, x := P."});
+      S.c="R";
+      R.add({code:"D2b",kind:"apply",title:"D2b aplicado · el déficit sube",roles:[[P,"x (−1)"],[S,"S"]],chg:[S],text:"S ("+S.k+") rojo. Ahora x = "+P.k+" y se vuelve a D0."});
+      x=P;if(x.p){P=x.p;sd=sideOf(x);}continue;}
+    if(col(F)==="B"){
+      R.add({code:"D3",kind:"detect",ask:true,title:"D3 · S negro, C rojo, F negro",roles:base,
+        text:"S = "+S.k+" negro, el sobrino cercano C = "+C.k+" ROJO y el lejano F = "+nm(F)+" negro → D3: C → negro, S → rojo y rotar en S alejándose de x ("+(toL?"derecha":"izquierda")+"). Así el rojo queda del lado lejano."});
+      C.c="B";S.c="R";if(toL)rotR(T,S);else rotL(T,S);
+      R.add({code:"D3",kind:"apply",title:"D3 aplicado · ahora F es rojo",roles:[[xr,"x"],[P,"P"],[C,"S (nuevo)"],[S,"F (nuevo)"]],chg:[C,S],
+        text:"Rotación "+(toL?"derecha":"izquierda")+" en "+S.k+". Nuevo hermano S = "+C.k+" (negro) con F = "+S.k+" (rojo). Sigue D4."});
+      S=C;C=toL?S.l:S.r;F=toL?S.r:S.l;}
+    R.add({code:"D4",kind:"detect",ask:true,title:"D4 · S negro, F rojo",roles:[[xr,"x"],[P,"P"],[S,"S"],[roleNode(C,S,toL?"l":"r"),"C"],[F,"F"]],
+      text:"S = "+S.k+" negro y el sobrino LEJANO F = "+F.k+" es ROJO (C da igual) → D4: S toma el color de P ("+(P.c==="R"?"rojo":"negro")+"), P y F → negro, y rotar en P hacia el lado de x ("+(toL?"izquierda":"derecha")+")."});
+    S.c=P.c;P.c="B";F.c="B";if(toL)rotL(T,P);else rotR(T,P);
+    R.add({code:"D4",kind:"apply",title:"D4 aplicado · fin",roles:[[xr,"x"],[P,"P"],[S,"S"],[F,"F"]],chg:[S,P,F],
+      text:"Rotación "+(toL?"izquierda":"derecha")+" en "+P.k+": "+S.k+" sube a la cima con el color que tenía P; P baja negro al lado de x (le devuelve su negro) y F negro cubre el otro lado. Fin."});
+    return;}}
+
+function runOp(s,op,k,opt){const T=Tree(s);const steps=op==="ins"?insertSteps(T,k,opt):deleteSteps(T,k,opt);return {steps,final:snap(T.root)};}
+const codesOf=steps=>steps.filter(s=>s.ask).map(s=>s.code);
+
+/* ===== Laboratorio RN: interfaz ===== */
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RK="estudio.rbt.v1";
+const CASES=["I0","I1","I2","I3","I4","R1","R2","R3","R4","D0","D1","D2a","D2b","D3","D4"];
+const CASEINFO={
+  I0:["Inserción","N es la raíz","Pintar N de negro.","Fin"],
+  I1:["Inserción","El padre P es negro","Nada.","Fin"],
+  I2:["Inserción","P rojo y tío U rojo","P y U → negro, G → rojo. Sin rotar.","N := G, volver a I0"],
+  I3:["Inserción","P rojo, U negro, zigzag (N «hacia adentro»)","Rotar en P hacia el lado de P.","Siempre sigue I4"],
+  I4:["Inserción","P rojo, U negro, en línea","P → negro, G → rojo, rotar en G al lado contrario de P.","Fin"],
+  R1:["Borrado","y es rojo","Quitarlo.","Fin"],
+  R2:["Borrado","y negro con un hijo (rojo)","El hijo sube y se pinta de negro.","Fin"],
+  R3:["Borrado","y negro, sin hijos, es la raíz","El árbol queda vacío.","Fin"],
+  R4:["Borrado","y negro, sin hijos, no raíz","Quitarlo; queda x = NIL con Δ = −1.","Ir a D0"],
+  D0:["Arreglo","x es la raíz","Nada (todos los caminos pierden 1 por igual).","Fin"],
+  D1:["Arreglo","Hermano S rojo","S → negro, P → rojo, rotar en P hacia x.","Sigue D2, D3 o D4"],
+  D2a:["Arreglo","S, C, F negros y P rojo","S → rojo, P → negro.","Fin"],
+  D2b:["Arreglo","S, C, F negros y P negro","S → rojo.","x := P, volver a D0"],
+  D3:["Arreglo","S negro, C (cercano) rojo, F (lejano) negro","C → negro, S → rojo, rotar en S alejándose de x.","Siempre sigue D4"],
+  D4:["Arreglo","S negro, F (lejano) rojo","S toma el color de P; P y F → negro; rotar en P hacia x.","Fin"]};
+const EXAM=[26,"B",[10,"R",[3,"B"],[18,"B"]],[35,"R",[30,"B"],[47,"B"]]];
+const RETOS=[
+ {id:"r01",t:"Primer nodo",d:"Árbol vacío, inserta 10.",s:null,op:"ins",k:10},
+ {id:"r02",t:"Padre negro",d:"Inserta 10 bajo una raíz negra.",s:[20,"B"],op:"ins",k:10},
+ {id:"r03",t:"Tío rojo: solo repintar",d:"Inserta 5; el tío 30 es rojo.",s:[20,"B",[10,"R"],[30,"R"]],op:"ins",k:5},
+ {id:"r04",t:"Tío NIL y en línea",d:"Inserta 5; el tío es un NIL (negro).",s:[20,"B",[10,"R"]],op:"ins",k:5},
+ {id:"r05",t:"Zigzag",d:"Inserta 15: queda «hacia adentro».",s:[20,"B",[10,"R"]],op:"ins",k:15},
+ {id:"r06",t:"El problema sube",d:"Inserta 3: I2 empuja el rojo hacia arriba y luego…",s:[30,"B",[20,"R",[10,"B",[5,"R"],[15,"R"]],[25,"B"]],[40,"B"]],op:"ins",k:3},
+ {id:"r07",t:"Examen PP#L4b",d:"Árbol del examen tras borrar 3; inserta 20.",s:[26,"B",[10,"B",null,[18,"R"]],[35,"R",[30,"B"],[47,"B"]]],op:"ins",k:20,exam:1},
+ {id:"r08",t:"Borrar un rojo",d:"Borra 10 (rojo, hoja).",s:[20,"B",[10,"R"],[30,"R"]],op:"del",k:10},
+ {id:"r09",t:"Negro con un hijo",d:"Borra 10 (negro con un hijo).",s:[20,"B",[10,"B",[5,"R"]],[30,"B"]],op:"del",k:10},
+ {id:"r10",t:"Dos hijos → sucesor",d:"Borra 10, que tiene dos hijos.",s:[20,"B",[10,"B",[5,"R"],[15,"R"]],[30,"B"]],op:"del",k:10},
+ {id:"r11",t:"Examen PP#L4a",d:"Árbol del examen; borra 3.",s:EXAM,op:"del",k:3,exam:1},
+ {id:"r12",t:"El déficit sube",d:"Borra 10; todo alrededor es negro.",s:[20,"B",[10,"B"],[30,"B"]],op:"del",k:10},
+ {id:"r13",t:"Hermano rojo",d:"Borra 10; el hermano 30 es rojo.",s:[20,"B",[10,"B"],[30,"R",[25,"B"],[35,"B"]]],op:"del",k:10},
+ {id:"r14",t:"Sobrino cercano rojo",d:"Borra 10; el 25 rojo está del lado de x.",s:[20,"B",[10,"B"],[30,"B",[25,"R"]]],op:"del",k:10},
+ {id:"r15",t:"Sobrino lejano rojo",d:"Borra 10; el 35 rojo está lejos de x.",s:[20,"B",[10,"B"],[30,"B",null,[35,"R"]]],op:"del",k:10},
+ {id:"r16",t:"Borrar la raíz",d:"Borra 20 (la raíz, con dos hijos).",s:[20,"B",[10,"B"],[30,"B"]],op:"del",k:20}];
+RETOS.forEach(r=>{r.snap=r.s?snap(fromSpec(r.s)):null;r.codes=codesOf(runOp(r.snap,r.op,r.k).steps);});
+
+const D0={mode:"explore",tree:snap(fromSpec(EXAM)),undo:[],hist:[],seen:{},stats:{},retos:{},fixes:{ok:0,first:0,tries:0},quiz:{ok:0,n:0},showNil:false,showBh:false,speed:1,cur:null,last:null};
+let RB;try{RB=Object.assign({},D0,JSON.parse(localStorage.getItem(RK)||"{}"));}catch(e){RB=Object.assign({},D0);}
+const save=()=>{try{localStorage.setItem(RK,JSON.stringify(RB));}catch(e){}};
+const toast=m=>{const t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2200);};
+const markSeen=codes=>codes.forEach(c=>{if(CASES.includes(c))RB.seen[c]=(RB.seen[c]||0)+1;});
+const opTxt=(op,k)=>(op==="ins"?"insertar ":"borrar ")+k;
+
+/* ---------- tablero SVG con transiciones ---------- */
+const NS="http://www.w3.org/2000/svg";
+const svg=$("#rbSvg"),gE=document.createElementNS(NS,"g"),gN=document.createElementNS(NS,"g");svg.append(gE,gN);
+const EL=new Map();let onNodeClick=null;
+function layout(s,showNil,extraNil){
+  const nodes=[],nils=[],SX=showNil?30:54,YS=72;let slot=0,maxD=0;
+  (function walk(n,d,p,sd){if(d>maxD)maxD=d;
+    if(!n){if(showNil&&p)nils.push({key:"n"+p.id+sd,x:slot++*SX,d,pid:p.id});return;}
+    walk(n.l,d+1,n,"l");const o={key:n.id,n,x:0,d};nodes.push(o);
+    o.x=slot++*SX;walk(n.r,d+1,n,"r");})(s,0,null,"");
+  if(!showNil){/* NIL que tienen un rol (U, x, C, F…) se dibujan aunque NIL esté oculto */
+    const by=new Map(nodes.map(o=>[o.n.id,o]));
+    (extraNil||[]).forEach(k=>{const m=/^n(\d+)([lr])$/.exec(k);if(!m)return;const p=by.get(+m[1]);if(!p)return;nils.push({key:k,x:p.x+(m[2]==="l"?-.42:.42)*SX,d:p.d+1,pid:p.n.id});if(p.d+1>maxD)maxD=p.d+1;});}
+  const all=nodes.concat(nils),minX=Math.min(0,...all.map(o=>o.x));
+  all.forEach(o=>{o.x=o.x-minX+40;o.y=36+o.d*YS;});
+  const W=Math.max(320,...all.map(o=>o.x+40)),H=Math.max(150,(maxD+1)*YS+20);
+  return {nodes,nils,W,H};}
+function mkEl(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function draw(s,o){o=o||{};const roles=o.roles||{},chg=new Set(o.chg||[]);
+  const extra=Object.keys(roles).filter(k=>/^n/.test(k));
+  const L=layout(s,RB.showNil,extra),v=validate(s),bad=new Set(v.redRed);
+  const W=Math.max(L.W,o.minW||0);svg.setAttribute("viewBox","0 0 "+W+" "+L.H);svg.style.maxWidth=Math.max(W*1.15,420)+"px";
+  const pos=new Map();L.nodes.forEach(n=>pos.set(String(n.key),n));L.nils.forEach(n=>pos.set(n.key,n));
+  const live=new Set();
+  const put=(key,make,upd)=>{let e=EL.get(key);if(!e){e=make();e.style.opacity="0";EL.set(key,e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.opacity="1"));}upd(e);live.add(key);};
+  /* aristas */
+  const edge=(key,a,b,cls)=>put("e"+key,()=>{const p=mkEl("path",{class:"ed"});gE.appendChild(p);return p;},p=>{const d="M "+a.x+" "+a.y+" L "+b.x+" "+b.y;p.setAttribute("d",d);p.style.d="path('"+d+"')";p.setAttribute("class","ed"+(cls?" "+cls:""));});
+  L.nodes.forEach(o=>{[["l",o.n.l],["r",o.n.r]].forEach(([sd,ch])=>{if(ch)edge(ch.id,o,pos.get(String(ch.id)),o.n.c==="R"&&ch.c==="R"?"rr":"");
+      else{const nk="n"+o.n.id+sd;if(pos.has(nk))edge(nk,o,pos.get(nk),"nil");}});});
+  /* nodos */
+  L.nodes.forEach(o=>{const n=o.n,k=String(n.id);put(k,()=>{const g=mkEl("g",{class:"nd",tabindex:"0",role:"button"});
+      g.append(mkEl("circle",{r:"20",class:"c"}),mkEl("text",{class:"k","text-anchor":"middle",y:"5"}),mkEl("text",{class:"role","text-anchor":"middle",y:"-27"}),mkEl("text",{class:"bh","text-anchor":"start",x:"16",y:"30"}));
+      g.addEventListener("click",()=>onNodeClick&&onNodeClick(+g.dataset.id));
+      g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onNodeClick&&onNodeClick(+g.dataset.id);}});
+      gN.appendChild(g);return g;},g=>{g.dataset.id=n.id;g.style.transform="translate("+o.x+"px,"+o.y+"px)";
+      g.setAttribute("class","nd "+(n.c==="R"?"red":"blk")+(chg.has(n.id)?" chg":"")+(o.sel===n.id||RBsel===n.id?" sel":"")+(bad.has(n.id)?" bad":""));
+      g.setAttribute("aria-label",n.k+" "+(n.c==="R"?"rojo":"negro")+(roles[n.id]?" ("+roles[n.id]+")":""));
+      g.children[1].textContent=n.k;g.children[2].textContent=roles[n.id]||"";
+      const b=v.bh[n.id];g.children[3].textContent=RB.showBh&&b?(b.l===b.r?"an "+b.l:b.l+"≠"+b.r):"";g.children[3].classList.toggle("off",!!(b&&b.l!==b.r));});});
+  L.nils.forEach(o=>put(o.key,()=>{const g=mkEl("g",{class:"nl"});g.append(mkEl("rect",{x:"-13",y:"-9",width:"26",height:"18",rx:"3"}),mkEl("text",{"text-anchor":"middle",y:"4",class:"nk"}),mkEl("text",{class:"role","text-anchor":"middle",y:"-15"}));gN.prepend(g);return g;},
+    g=>{g.style.transform="translate("+o.x+"px,"+o.y+"px)";g.children[1].textContent="NIL";g.children[2].textContent=roles[o.key]||"";g.setAttribute("class","nl"+(roles[o.key]?" hasrole":""));}));
+  for(const [k,e] of EL)if(!live.has(k)){EL.delete(k);e.style.opacity="0";setTimeout(()=>e.remove(),400);}
+  $("#rbEmpty").hidden=!!s;
+  return v;}
+let RBsel=null;
+
+/* ---------- reglas ---------- */
+function rulesHTML(s,v){v=v||validate(s);const nm=id=>{let f=null;(function w(n){if(!n||f)return;if(n.id===id)f=n;w(n.l);w(n.r);})(s);return f?f.k:"?";};
+  const row=(ok,t,d)=>"<li class='"+(ok?"ok":"no")+"'><span>"+(ok?"✓":"✗")+"</span><div><b>"+t+"</b>"+(d?"<small>"+d+"</small>":"")+"</div></li>";
+  let bh=0;for(let n=s;n;n=n.l)if(n.c==="B")bh++;
+  return "<h4>Reglas en este instante</h4><ul class='rb-rules'>"+row(v.rootBlack,"2 · raíz negra",v.rootBlack?"":"la raíz "+s.k+" es roja")+
+    row(!v.redRed.length,"3 · sin rojo bajo rojo",v.redRed.length?"rojo con hijo rojo: "+v.redRed.map(nm).join(", "):"")+
+    row(!v.bhBad.length,"4 · misma altura negra",v.bhBad.length?"lados distintos en: "+v.bhBad.map(nm).join(", ")+(RB.showBh?"":" (activa «altura negra»)"):"cada camino raíz → NIL tiene "+(bh+1)+" negros (contando raíz y NIL)")+"</ul>";}
+
+/* ---------- reproductor de pasos ---------- */
+let PL={steps:[],i:0,timer:null,minW:0,onEnd:null,locked:false};
+function playerLoad(steps,o){o=o||{};stopPlay();PL.steps=steps;PL.i=o.start||0;PL.locked=!!o.locked;PL.onEnd=o.onEnd||null;
+  PL.minW=Math.max(...steps.map(s=>layout(s.tree,RB.showNil,Object.keys(s.roles).filter(k=>/^n/.test(k))).W));showFrame();}
+function showFrame(hide){const f=PL.steps[PL.i];if(!f)return;const v=draw(f.tree,{roles:f.roles,chg:f.chg,minW:PL.minW});
+  const kind={bst:"Paso BST",detect:"Se detecta",apply:"Se aplica",end:"Final",info:""}[f.kind]||"";
+  $("#rbCase").innerHTML=hide?"<div class='rb-cap'><span class='rb-kind'>¿Qué caso es?</span><h3>Decide antes de ver la explicación</h3><p>Fíjate en las etiquetas N, P, G, U (inserción) o x, P, S, C, F (borrado) y en sus colores. Recuerda: un NIL es negro.</p></div>"
+    :"<div class='rb-cap k-"+f.kind+"'>"+(f.code&&/^[IRD]/.test(f.code)?"<span class='rb-code'>"+f.code+"</span>":"")+"<span class='rb-kind'>"+kind+"</span><h3>"+esc(f.title)+"</h3><p>"+esc(f.text)+"</p></div>";
+  $("#rbRules").innerHTML=rulesHTML(f.tree,v);renderPlayerBar();}
+function renderPlayerBar(){const n=PL.steps.length,b=$("#rbPlayer");if(!n||PL.locked){b.innerHTML="";return;}
+  const dots=PL.steps.map((s,j)=>"<button class='dot k-"+s.kind+(j===PL.i?" on":"")+"' data-j='"+j+"' title='"+esc(s.title)+"' aria-label='Paso "+(j+1)+": "+esc(s.title)+"'>"+(s.ask?s.code:"")+"</button>").join("");
+  b.innerHTML="<div class='rb-pbar'><button class='btn' data-p='first' title='Primer paso (Inicio)'>⏮</button><button class='btn' data-p='prev' title='Anterior (←)'>◀</button>"+
+    "<button class='btn primary' data-p='play' title='Reproducir (espacio)'>"+(PL.timer?"⏸ Pausa":"▶ Reproducir")+"</button><button class='btn' data-p='next' title='Siguiente (→)'>▶</button><button class='btn' data-p='last' title='Último (Fin)'>⏭</button>"+
+    "<span class='rb-cnt'>Paso "+(PL.i+1)+" / "+n+"</span><label class='rb-speed'>Velocidad <select data-p='speed'>"+[[.5,"lenta"],[1,"normal"],[2,"rápida"]].map(([v,t])=>"<option value='"+v+"'"+(RB.speed==v?" selected":"")+">"+t+"</option>").join("")+"</select></label></div><div class='rb-dots'>"+dots+"</div>";}
+function go(j){stopPlayIfUser();PL.i=Math.max(0,Math.min(PL.steps.length-1,j));showFrame();if(PL.i===PL.steps.length-1&&PL.onEnd)PL.onEnd();}
+function stopPlay(){if(PL.timer){clearInterval(PL.timer);PL.timer=null;}}
+let autoTick=false;function stopPlayIfUser(){if(!autoTick)stopPlay();}
+function togglePlay(){if(PL.timer){stopPlay();renderPlayerBar();return;}if(PL.i>=PL.steps.length-1)PL.i=0,showFrame();
+  PL.timer=setInterval(()=>{if(PL.i>=PL.steps.length-1){stopPlay();renderPlayerBar();return;}autoTick=true;go(PL.i+1);autoTick=false;},1500/RB.speed);renderPlayerBar();}
+$("#rbPlayer").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.j)return go(+t.dataset.j);const p=t.dataset.p;
+  if(p==="first")go(0);if(p==="prev")go(PL.i-1);if(p==="next")go(PL.i+1);if(p==="last")go(PL.steps.length-1);if(p==="play")togglePlay();});
+$("#rbPlayer").addEventListener("change",e=>{if(e.target.dataset.p==="speed"){RB.speed=+e.target.value;document.documentElement.style.setProperty("--rbdur",(.5/RB.speed)+"s");save();if(PL.timer){stopPlay();togglePlay();}}});
+document.addEventListener("keydown",e=>{if($("#p-rbt").hidden||e.target.matches("input,select,textarea")||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(RB.mode==="fix"&&!FX.solved&&!FX.sol){const k=e.key.toLowerCase();if(k==="c")return fixAct("color");if(k==="l")return fixAct("rotL");if(k==="r")return fixAct("rotR");if(k==="z")return fixAct("undo");return;}
+  if(PL.locked||!PL.steps.length)return;
+  if(e.key==="ArrowRight"){e.preventDefault();go(PL.i+1);}else if(e.key==="ArrowLeft"){e.preventDefault();go(PL.i-1);}else if(e.key===" "&&!e.target.matches("button")){e.preventDefault();togglePlay();}
+  else if(e.key==="Home")go(0);else if(e.key==="End")go(PL.steps.length-1);});
+
+/* ---------- generador de ejemplos por caso ---------- */
+function rnd(n){return Math.random()*n|0;}
+function genCase(target,opPref){
+  const wantIns=target?/^I/.test(target):opPref==="ins"?true:opPref==="del"?false:Math.random()<.5;
+  for(let t=0;t<6000;t++){const n=target==="I0"?0:target==="R3"?1:rnd(9)+(wantIns?0:2);let s=null;const ks=[];
+    for(let i=0;i<n;i++){let k;do k=1+rnd(60);while(ks.includes(k));ks.push(k);s=runOp(s,"ins",k).final;}
+    const dels=wantIns?rnd(2):rnd(3);for(let i=0;i<dels&&ks.length>2;i++){const k=ks.splice(rnd(ks.length),1)[0];s=runOp(s,"del",k).final;}
+    let k;if(wantIns){do k=1+rnd(60);while(ks.includes(k));}else{if(!ks.length)continue;k=ks[rnd(ks.length)];}
+    const op=wantIns?"ins":"del",r=runOp(s,op,k),c=codesOf(r.steps);
+    if(target?c.includes(target):(c.length>=1&&(t>300||c.length>=2||Math.random()<.3)))return {snap:s,op,k,codes:c,t:target?"Ejemplo de "+target:"Aleatorio"};}
+  return null;}
+function pickTarget(op){const pool=op==="ins"?["I1","I2","I3","I4","I2","I3"]:op==="del"?["R1","R2","R4","D1","D2a","D2b","D3","D4","D3","D1"]:CASES.filter(c=>c!=="I0"&&c!=="R3"&&c!=="D0");
+  /* sesgo hacia los casos con peor acierto */
+  const w=pool.map(c=>{const s=RB.stats[c];return s&&s.n?1.5-s.ok/s.n:1.6;});let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i];}return pool[0];}
+
+/* ---------- progreso ---------- */
+function renderProg(){const seenN=CASES.filter(c=>RB.seen[c]).length,doneR=RETOS.reduce((a,r)=>a+(RB.retos[r.id]?.p?1:0)+(RB.retos[r.id]?.f?1:0),0);
+  const pct=RB.quiz.n?Math.round(RB.quiz.ok/RB.quiz.n*100):null;
+  const chips=CASES.map(c=>{const s=RB.stats[c],a=s&&s.n?Math.round(s.ok/s.n*100):null;
+    return "<button class='rb-chip"+(RB.seen[c]?" seen":"")+(a!=null?(a>=80?" good":a>=50?" mid":" low"):"")+"' data-ex='"+c+"' title='"+esc(CASEINFO[c][1]+" → "+CASEINFO[c][2])+"\nVisto "+(RB.seen[c]||0)+" veces"+(a!=null?" · predicción "+s.ok+"/"+s.n:"")+"\nClic: ver un ejemplo'>"+c+(a!=null?"<small>"+a+"%</small>":"")+"</button>";}).join("");
+  $("#rbProg").innerHTML="<div class='rb-stats'><div><b>"+seenN+"/"+CASES.length+"</b><span>casos vistos</span></div><div><b>"+doneR+"/"+RETOS.length*2+"</b><span>retos</span></div><div><b>"+(pct==null?"—":pct+" %")+"</b><span>predicción ("+RB.quiz.ok+"/"+RB.quiz.n+")</span></div><div><b>"+RB.fixes.ok+"</b><span>arreglos bien ("+RB.fixes.first+" al primer intento)</span></div></div>"+
+    "<div class='rb-chips'>"+chips+"</div><p class='rb-note'>Cada chip es un caso: se rellena cuando lo ves y su % es tu acierto al predecirlo. Toca uno para ver un ejemplo nuevo de ese caso. Progreso guardado en este navegador · <button class='link' id='rbExport'>Exportar</button> · <label class='link' tabindex='0'>Importar<input type='file' id='rbImport' accept='application/json' hidden></label> · <button class='link' id='rbReset'>Borrar progreso del laboratorio</button></p>";}
+$("#rbProg").addEventListener("click",e=>{const c=e.target.closest("[data-ex]");if(c){const g=genCase(c.dataset.ex);if(!g)return toast("No encontré un ejemplo, intenta otra vez");
+    RB.tree=g.snap;setMode("explore");doOp(g.op,g.k,"Ejemplo de "+c.dataset.ex);return;}
+  if(e.target.id==="rbExport"){const data={exportado:new Date().toISOString(),"estudio.rbt.v1":RB,"estudio.v1":JSON.parse(localStorage.getItem("estudio.v1")||"null")};
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="progreso-estudio-"+new Date().toISOString().slice(0,10)+".json";a.click();toast("Progreso exportado (laboratorio + resto de la página)");}
+  if(e.target.id==="rbReset"&&confirm("¿Borrar el progreso del laboratorio rojo-negro? (El resto de la página no se toca.)")){RB=Object.assign({},D0,{stats:{},seen:{},retos:{},fixes:{ok:0,first:0,tries:0},quiz:{ok:0,n:0},undo:[],hist:[]});save();setMode("explore");}});
+$("#rbProg").addEventListener("change",e=>{if(e.target.id!=="rbImport")return;const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);
+  if(!d["estudio.rbt.v1"])throw 0;if(!confirm("¿Reemplazar tu progreso actual por el del archivo?"))return;
+  localStorage.setItem(RK,JSON.stringify(d["estudio.rbt.v1"]));if(d["estudio.v1"])localStorage.setItem("estudio.v1",JSON.stringify(d["estudio.v1"]));location.reload();}catch(err){toast("Ese archivo no es un progreso válido");}});});
+
+/* ---------- modos ---------- */
+const MODES={explore:renderExplore,retos:renderRetos,predict:renderPredict,fix:renderFix,rules:renderRules};
+function setMode(m){stopPlay();RB.mode=m;RBsel=null;onNodeClick=null;save();
+  $$(".rb-modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
+  const stage=m!=="retos"&&m!=="rules";$(".rb-stage").hidden=!stage;$("#rbPlayer").innerHTML="";$("#rbAsk").innerHTML="";$("#rbBottom").innerHTML="";$("#rbTop").innerHTML="";
+  renderProg();MODES[m]();}
+$$(".rb-modes button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+/* --- Explorar --- */
+function renderExplore(){
+  $("#rbTop").innerHTML="<div class='rb-bar'><input id='rbKey' type='number' min='1' max='999' placeholder='número' aria-label='Clave'>"+
+   "<button class='btn primary' data-a='ins'>＋ Insertar</button><button class='btn' data-a='del'>− Borrar</button>"+
+   "<span class='sep'></span><button class='btn' data-a='rand'>🎲 Aleatorio</button><button class='btn' data-a='exam'>Árbol del examen</button><button class='btn' data-a='clear'>Vaciar</button><button class='btn' data-a='undo' "+(RB.undo.length?"":"disabled")+">↶ Deshacer</button></div>"+
+   "<div class='rb-bar sub'>"+toggles()+"<span class='rb-hint'>Toca un nodo para elegirlo y luego «Borrar». Teclas: ← → para moverte por los pasos.</span></div>"+
+   (sig(RB.tree)===sig(snap(fromSpec(EXAM)))?"<div class='rb-bar sub exam'><b>Preguntas del examen (PP#L4):</b> <button class='btn' data-q='a'>a) borrar 3</button> <button class='btn' data-q='b'>b) luego insertar 20</button> <span class='rb-hint'>c) corre la tarea más a la izquierda del árbol final.</span></div>":"");
+  const inp=$("#rbKey");inp.onkeydown=e=>{if(e.key==="Enter")act(e.shiftKey?"del":"ins");};
+  const act=a=>{const k=parseInt(inp.value,10);
+    if(a==="ins"||a==="del"){if(!(k>0)){toast("Escribe un número");inp.focus();return;}doOp(a,k);inp.value="";inp.focus();return;}
+    if(a==="rand"){pushUndo();RB.hist.push({label:"Árbol aleatorio",c:[]});let s=null;const n=6+rnd(5);for(let i=0;i<n;i++){let k2;do k2=1+rnd(60);while(keys(s).includes(k2));s=runOp(s,"ins",k2).final;}RB.tree=s;RB.last=null;save();renderExplore();}
+    if(a==="exam"){pushUndo();RB.hist.push({label:"Árbol del examen",c:[]});RB.tree=snap(fromSpec(EXAM));RB.last=null;save();renderExplore();}
+    if(a==="clear"){pushUndo();RB.hist.push({label:"Vaciar",c:[]});RB.tree=null;RB.last=null;save();renderExplore();}
+    if(a==="undo"&&RB.undo.length){RB.tree=RB.undo.pop();RB.hist.pop();RB.last=null;save();renderExplore();}};
+  $$("#rbTop [data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a));
+  $$("#rbTop [data-q]").forEach(b=>b.onclick=()=>{if(b.dataset.q==="a")doOp("del",3,"PP#L4a");else{doOp("del",3,"PP#L4a",true);doOp("ins",20,"PP#L4b");}});
+  bindToggles();
+  onNodeClick=id=>{const n=findId(PL.steps.length?PL.steps[PL.i].tree:RB.tree,id);if(n){inp.value=n.k;RBsel=id;showCurrent();inp.focus();}};
+  showCurrent();renderHist();}
+function findId(s,id){if(!s)return null;if(s.id===id)return s;return findId(s.l,id)||findId(s.r,id);}
+function showCurrent(){if(RB.last&&RB.last.steps){playerLoad(RB.last.steps,{start:RB.last.i??RB.last.steps.length-1,onEnd:null});}
+  else{PL.steps=[];const v=draw(RB.tree,{});$("#rbCase").innerHTML="<div class='rb-cap'><span class='rb-kind'>Listo</span><h3>"+(RB.tree?"Árbol actual":"Árbol vacío")+"</h3><p>Inserta o borra una clave y verás cada paso: la búsqueda BST, el caso que se detecta y cómo se repinta o rota.</p></div>";$("#rbRules").innerHTML=rulesHTML(RB.tree,v);$("#rbPlayer").innerHTML="";}}
+function pushUndo(){RB.undo.push(RB.tree);if(RB.undo.length>30)RB.undo.shift();}
+function doOp(op,k,label,silent){const r=runOp(RB.tree,op,k),c=codesOf(r.steps);
+  if(r.steps[0].kind==="end"&&!c.length&&(r.steps[0].code==="DUP"||r.steps[0].code==="NF")){toast(r.steps[0].text);return;}
+  pushUndo();RB.tree=r.final;markSeen(c);RB.hist.push({op,k,c,label:label||""});if(RB.hist.length>40)RB.hist.shift();
+  RB.last={steps:r.steps};RBsel=null;save();if(silent)return;renderProg();if(RB.mode!=="explore")return;renderExplore();go(0);}
+function renderHist(){if(!RB.hist.length){$("#rbBottom").innerHTML="";return;}
+  $("#rbBottom").innerHTML="<h4>Historial</h4><ol class='rb-hist'>"+RB.hist.slice().reverse().map(h=>"<li>"+(h.label?"<b>"+esc(h.label)+"</b>"+(h.op?" · ":""):"")+(h.op?opTxt(h.op,h.k)+" → "+(h.c.length?h.c.map(x=>"<span class='rb-code sm'>"+x+"</span>").join(" "):"sin casos"):"")+"</li>").join("")+"</ol>";}
+function toggles(){return "<label class='rb-tg'><input type='checkbox' data-t='showNil' "+(RB.showNil?"checked":"")+"> Mostrar NIL</label><label class='rb-tg'><input type='checkbox' data-t='showBh' "+(RB.showBh?"checked":"")+"> Altura negra</label>";}
+function bindToggles(){$$("#rbTop [data-t]").forEach(c=>c.onchange=()=>{RB[c.dataset.t]=c.checked;save();if(PL.steps.length){PL.minW=0;playerLoad(PL.steps,{start:PL.i,locked:PL.locked,onEnd:PL.onEnd});if(RB.mode==="predict")predictShow();}else if(RB.mode==="fix")fixDraw();else showCurrent();});}
+
+/* --- Retos --- */
+function renderRetos(){
+  $("#rbBottom").innerHTML="<p class='rb-note'>16 ejercicios cortos que cubren todos los casos, en orden. Hazlos en dos modos: <b>Predice</b> (eliges el caso en cada paso) y <b>Arréglalo</b> (tú repintas y rotas). Los dos del examen están marcados.</p><ol class='rb-retos'>"+
+   RETOS.map(r=>{const st=RB.retos[r.id]||{};return "<li class='"+(st.p&&st.f?"done":"")+"'><div><b>"+esc(r.t)+"</b>"+(r.exam?" <span class='badge'>examen</span>":"")+"<small>"+esc(r.d)+" Casos: "+r.codes.join(" → ")+"</small></div>"+
+    "<button class='btn"+(st.p?" ok":"")+"' data-r='"+r.id+"' data-m='predict'>"+(st.p?"✓ ":"")+"Predice</button><button class='btn"+(st.f?" ok":"")+"' data-r='"+r.id+"' data-m='fix'>"+(st.f?"✓ ":"")+"Arréglalo</button></li>";}).join("")+"</ol>";
+  $$("#rbBottom [data-r]").forEach(b=>b.onclick=()=>{const r=RETOS.find(x=>x.id===b.dataset.r);RB.cur={snap:r.snap,op:r.op,k:r.k,t:r.t,reto:r.id};RB.curP=null;RB.curF=null;setMode(b.dataset.m);});}
+
+/* --- Predice --- */
+let PR=null;
+function exPicker(kind){return "<div class='rb-bar'><span class='rb-lbl'>Nuevo ejercicio:</span><button class='btn' data-g='ins'>Inserción</button><button class='btn' data-g='del'>Borrado</button><button class='btn' data-g='mix'>Mezcla (prioriza tus fallos)</button>"+
+  "<select data-g='case' aria-label='Practicar un caso'><option value=''>Practicar un caso…</option>"+CASES.filter(c=>c!=="D0").map(c=>"<option>"+c+"</option>").join("")+"</select></div>";}
+function bindPicker(after){$$("#rbTop [data-g]").forEach(b=>{const h=()=>{let g;const v=b.dataset.g;
+    if(v==="case"){if(!b.value)return;g=genCase(b.value);}else g=genCase(pickTarget(v),v==="mix"?null:v);
+    if(!g)return toast("No salió un ejemplo; intenta otra vez");RB.cur={snap:g.snap,op:g.op,k:g.k,t:g.t};after();};if(b.tagName==="SELECT")b.onchange=h;else b.onclick=h;});}
+function curLabel(){const c=RB.cur;return "<div class='rb-task'><span class='rb-kind'>Ejercicio</span> <b>"+esc(c.t||"")+"</b> — "+opTxt(c.op,c.k)+(c.reto?" <button class='link' data-back>← retos</button>":"")+"</div>";}
+function renderPredict(){$("#rbTop").innerHTML=exPicker()+(RB.cur?curLabel():"")+"<div class='rb-bar sub'>"+toggles()+"</div>";bindToggles();
+  bindPicker(()=>{RB.curP=null;save();renderPredict();});bindBack();
+  if(!RB.cur){RB.cur=Object.assign(genCase(pickTarget("mix")),{});}
+  const r=runOp(RB.cur.snap,RB.cur.op,RB.cur.k);
+  PR=Object.assign({steps:r.steps,i:0,ans:[],state:"run"},RB.curP||{});PR.steps=r.steps;
+  PL.locked=true;playerLoad(r.steps,{start:PR.i,locked:true});predictShow();}
+function bindBack(){const b=$("#rbTop [data-back]");if(b)b.onclick=()=>setMode("retos");}
+function predictShow(){const f=PR.steps[PR.i];RB.curP={i:PR.i,ans:PR.ans,state:PR.state};save();
+  if(PR.state==="done"){PL.locked=false;PL.i=PR.i;showFrame();const ok=PR.ans.filter(a=>a.ok).length;
+    $("#rbAsk").innerHTML="<div class='rb-ask done'><h4>Terminado: "+ok+"/"+PR.ans.length+" aciertos</h4><p>"+PR.ans.map(a=>"<span class='rb-code sm "+(a.ok?"y":"n")+"'>"+a.code+(a.ok?"":" (dijiste "+a.pick+")")+"</span>").join(" ")+"</p><p>Revisa todos los pasos con el reproductor de abajo.</p>"+
+      "<button class='btn primary' data-n='again'>Otro ejercicio</button> <button class='btn' data-n='fix'>Arreglar este mismo a mano</button></div>";
+    $("#rbAsk [data-n=again]").onclick=()=>{const reto=RB.cur.reto;const g=reto?null:genCase(pickTarget(RB.cur.op==="ins"?"ins":"del"));if(reto){const nx=RETOS[RETOS.findIndex(x=>x.id===reto)+1];if(nx){RB.cur={snap:nx.snap,op:nx.op,k:nx.k,t:nx.t,reto:nx.id};}else{setMode("retos");return;}}else if(g)RB.cur={snap:g.snap,op:g.op,k:g.k,t:g.t};RB.curP=null;renderPredict();};
+    $("#rbAsk [data-n=fix]").onclick=()=>{RB.curF=null;setMode("fix");};return;}
+  if(f.ask&&PR.state!=="revealed"){PL.i=PR.i;showFrame(true);
+    const opts=/^I/.test(f.code)?["I0","I1","I2","I3","I4"]:/^R/.test(f.code)?["R1","R2","R3","R4"]:["D0","D1","D2a","D2b","D3","D4"];
+    $("#rbAsk").innerHTML="<div class='rb-ask'><h4>¿Qué caso aplica ahora?</h4><div class='rb-opts'>"+opts.map(o=>"<button class='btn' data-o='"+o+"'><b>"+o+"</b><small>"+esc(CASEINFO[o][1])+"</small></button>").join("")+"</div></div>";
+    $$("#rbAsk [data-o]").forEach(b=>b.onclick=()=>{const ok=b.dataset.o===f.code;const s=RB.stats[f.code]=RB.stats[f.code]||{ok:0,n:0};s.n++;if(ok)s.ok++;RB.quiz.n++;if(ok)RB.quiz.ok++;markSeen([f.code]);
+      PR.ans.push({code:f.code,pick:b.dataset.o,ok});PR.state="revealed";save();renderProg();
+      b.classList.add(ok?"right":"wrong");if(!ok)$("#rbAsk [data-o='"+f.code+"']").classList.add("right");
+      setTimeout(predictShow,ok?350:900);});return;}
+  PL.i=PR.i;showFrame();
+  const last=PR.i>=PR.steps.length-1;
+  const prevAns=PR.state==="revealed"?PR.ans[PR.ans.length-1]:null;
+  $("#rbAsk").innerHTML="<div class='rb-ask'>"+(prevAns?"<p class='"+(prevAns.ok?"y":"n")+"'>"+(prevAns.ok?"✓ ¡Correcto! Es "+prevAns.code+".":"✗ Era "+prevAns.code+", no "+prevAns.pick+". Lee por qué a la izquierda.")+"</p>":"")+
+    "<button class='btn primary' data-n='next'>"+(last?"Ver resumen ▶":"Continuar ▶")+"</button> <span class='rb-hint'>(→)</span></div>";
+  const nx=()=>{if(last){PR.state="done";const reto=RB.cur.reto;if(reto&&PR.ans.every(a=>a.ok)){(RB.retos[reto]=RB.retos[reto]||{}).p=true;toast("✓ Reto superado");}save();renderProg();predictShow();return;}
+    PR.i++;const g=PR.steps[PR.i];PR.state=g.ask&&g.kind==="detect"?"ask":"run";
+    /* el frame «apply» que sigue a un detect revelado no se pregunta */
+    predictShow();};
+  $("#rbAsk [data-n=next]").onclick=nx;PR.nx=nx;}
+document.addEventListener("keydown",e=>{if($("#p-rbt").hidden||RB.mode!=="predict"||!PR||e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight"&&PR.nx&&PR.state!=="done"&&$("#rbAsk [data-n=next]")){e.preventDefault();PR.nx();}});
+
+/* --- Arréglalo tú --- */
+let FX=null;
+function renderFix(){$("#rbTop").innerHTML=exPicker()+(RB.cur?curLabel():"")+"<div class='rb-bar sub'>"+toggles()+"</div>";bindToggles();bindBack();
+  bindPicker(()=>{RB.curF=null;save();renderFix();});
+  if(!RB.cur){const g=genCase(pickTarget("mix"));RB.cur={snap:g.snap,op:g.op,k:g.k,t:g.t};}
+  const c=RB.cur,full=runOp(c.snap,c.op,c.k),pre=runOp(c.snap,c.op,c.k,{structuralOnly:true});
+  FX=Object.assign({start:pre.final,tree:pre.final,undo:[],moves:0,hint:0,tries:0,solved:false,sol:false},RB.curF||{});
+  FX.target=full.final;FX.full=full.steps;FX.pre=pre.steps;FX.codes=codesOf(full.steps);
+  if(FX.sol)return fixSolution();
+  fixDraw();}
+function fixSave(){RB.curF={start:FX.start,tree:FX.tree,undo:FX.undo.slice(-30),moves:FX.moves,hint:FX.hint,tries:FX.tries,solved:FX.solved,sol:FX.sol};save();}
+function fixDraw(msg){PL.steps=[];$("#rbPlayer").innerHTML="";const v=draw(FX.tree,{});
+  const preTxt=FX.pre.filter(s=>s.kind!=="end").map(s=>s.text).join(" ");
+  $("#rbCase").innerHTML="<div class='rb-cap'><span class='rb-kind'>Tu turno</span><h3>"+(FX.solved?"✓ ¡Resuelto!":"Deja el árbol válido como lo haría el algoritmo")+"</h3><p>"+esc(preTxt)+"</p>"+
+    (FX.solved?"":"<p><b>Cómo:</b> toca un nodo para elegirlo y usa los botones (o teclas <kbd>C</kbd> color, <kbd>L</kbd> rotar izq., <kbd>R</kbd> rotar der., <kbd>Z</kbd> deshacer).</p>")+(msg?"<p class='rb-msg'>"+msg+"</p>":"")+"</div>";
+  $("#rbRules").innerHTML=rulesHTML(FX.tree,v);
+  const sel=RBsel&&findId(FX.tree,RBsel);
+  $("#rbAsk").innerHTML=FX.solved?"<div class='rb-ask done'><p>Movimientos: "+FX.moves+" · intentos de verificar: "+FX.tries+"</p><button class='btn primary' data-f='again'>Otro ejercicio</button> <button class='btn' data-f='sol'>Ver los pasos del algoritmo</button></div>":
+   "<div class='rb-tools'><div class='rb-selinfo'>"+(sel?"Elegido: <b>"+sel.k+"</b> ("+(sel.c==="R"?"rojo":"negro")+")":"Toca un nodo")+"</div>"+
+   "<button class='btn' data-f='color' "+(sel?"":"disabled")+">🎨 Cambiar color</button><button class='btn' data-f='rotL' "+(sel&&sel.r?"":"disabled")+" title='Su hijo derecho sube'>⟲ Rotar izq.</button><button class='btn' data-f='rotR' "+(sel&&sel.l?"":"disabled")+" title='Su hijo izquierdo sube'>⟳ Rotar der.</button>"+
+   "<button class='btn' data-f='undo' "+(FX.undo.length?"":"disabled")+">↶ Deshacer</button><button class='btn' data-f='reset'>Reiniciar</button>"+
+   "<div class='rb-tools-row'><button class='btn primary' data-f='check'>✓ Verificar</button><button class='btn' data-f='hint'>💡 Pista</button><button class='btn' data-f='sol'>Ver solución</button></div>"+
+   (FX.hint?"<p class='rb-hintbox'>"+hintText()+"</p>":"")+"<p class='rb-hint'>Movimientos: "+FX.moves+"</p></div>";
+  $$("#rbAsk [data-f]").forEach(b=>b.onclick=()=>fixAct(b.dataset.f));
+  onNodeClick=id=>{if(FX.solved)return;RBsel=RBsel===id?null:id;fixDraw();};}
+function hintText(){const c=FX.codes;if(!c.length)return "No hace falta ningún caso: solo verifica.";
+  if(FX.hint===1)return "El primer caso es <b>"+c[0]+"</b>: "+esc(CASEINFO[c[0]][1])+" → "+esc(CASEINFO[c[0]][2]);
+  return "Secuencia completa: "+c.map(x=>"<b>"+x+"</b> ("+esc(CASEINFO[x][2])+")").join(" → ");}
+function fixAct(a){if(!FX||FX.solved&&a!=="again"&&a!=="sol")return;const T=Tree(FX.tree),n=RBsel&&find2(T.root,RBsel);
+  const mut=f=>{FX.undo.push(FX.tree);f();FX.tree=snap(T.root);FX.moves++;fixSave();fixDraw();};
+  if(a==="color"){if(!n)return toast("Primero toca un nodo");mut(()=>n.c=n.c==="R"?"B":"R");}
+  else if(a==="rotL"){if(!n)return toast("Primero toca un nodo");if(!n.r)return toast("Para rotar a la izquierda en "+n.k+" necesita hijo derecho");mut(()=>rotL(T,n));}
+  else if(a==="rotR"){if(!n)return toast("Primero toca un nodo");if(!n.l)return toast("Para rotar a la derecha en "+n.k+" necesita hijo izquierdo");mut(()=>rotR(T,n));}
+  else if(a==="undo"){if(!FX.undo.length)return;FX.tree=FX.undo.pop();FX.moves++;fixSave();fixDraw();}
+  else if(a==="reset"){FX.tree=FX.start;FX.undo=[];RBsel=null;fixSave();fixDraw();}
+  else if(a==="hint"){FX.hint=Math.min(2,FX.hint+1);fixSave();fixDraw();}
+  else if(a==="check"){FX.tries++;RB.fixes.tries++;const v=validate(FX.tree),same=sig(FX.tree)===sig(FX.target);
+    if(same){FX.solved=true;RBsel=null;RB.fixes.ok++;if(FX.tries===1)RB.fixes.first++;markSeen(FX.codes);const r=RB.cur.reto;if(r)(RB.retos[r]=RB.retos[r]||{}).f=true;fixSave();renderProg();toast("✓ ¡Exacto! Igual que el algoritmo");fixDraw();}
+    else if(v.ok){fixSave();fixDraw("Es un árbol rojo-negro <b>válido</b>, pero no es el que deja el algoritmo (el examen pide el del algoritmo: "+FX.codes.join(" → ")+"). Pista: usa las rotaciones y colores que dice ese caso, ni más ni menos.");}
+    else{fixSave();fixDraw("Todavía no: "+[!v.rootBlack&&"la raíz debe ser negra",v.redRed.length&&"hay rojo bajo rojo",v.bhBad.length&&"las alturas negras no cuadran",!v.bst&&"se rompió el orden BST"].filter(Boolean).join("; ")+". Mira la lista de reglas.");}}
+  else if(a==="sol"){if(!FX.solved){RB.fixes.tries++;}FX.sol=true;fixSave();fixSolution();}
+  else if(a==="again"){const reto=RB.cur.reto;if(reto){const nx=RETOS[RETOS.findIndex(x=>x.id===reto)+1];if(!nx)return setMode("retos");RB.cur={snap:nx.snap,op:nx.op,k:nx.k,t:nx.t,reto:nx.id};}
+    else{const g=genCase(pickTarget(RB.cur.op));if(g)RB.cur={snap:g.snap,op:g.op,k:g.k,t:g.t};}RB.curF=null;RBsel=null;renderFix();}}
+function find2(n,id){if(!n)return null;if(n.id===id)return n;return find2(n.l,id)||find2(n.r,id);}
+function fixSolution(){onNodeClick=null;playerLoad(FX.full,{start:0});
+  $("#rbAsk").innerHTML="<div class='rb-ask'><p>Estos son los pasos del algoritmo. Recórrelos con ◀ ▶ y luego inténtalo tú sin mirar.</p><button class='btn primary' data-f2='retry'>Intentar de nuevo</button> <button class='btn' data-f2='new'>Otro ejercicio</button></div>";
+  $("#rbAsk [data-f2=retry]").onclick=()=>{RB.curF=null;RBsel=null;renderFix();};
+  $("#rbAsk [data-f2=new]").onclick=()=>{FX.solved=true;fixAct("again");};}
+
+/* --- Chuleta --- */
+function renderRules(){
+  const grp=g=>CASES.filter(c=>CASEINFO[c][0]===g).map(c=>"<tr><td><button class='rb-code' data-ex='"+c+"' title='Ver un ejemplo'>"+c+"</button></td><td>"+esc(CASEINFO[c][1])+"</td><td>"+esc(CASEINFO[c][2])+"</td><td>"+esc(CASEINFO[c][3])+"</td></tr>").join("");
+  $("#rbBottom").innerHTML="<div class='rb-sheet'><p><b>Las 4 reglas:</b> (1) cada nodo es rojo o negro · (2) la raíz es negra · (3) un rojo no tiene hijos rojos · (4) todo camino de un nodo a sus NIL tiene los mismos negros. <b>Un NIL siempre es negro.</b></p>"+
+   "<h4>Inserción — se mira al <u>tío</u> U</h4><p class='rb-note'>Antes: insertar como BST y pintar N de <span class='rb-r'>rojo</span>.</p><div class='tablewrap'><table><tr><th>Caso</th><th>Cuándo</th><th>Qué se hace</th><th>Después</th></tr>"+grp("Inserción")+"</table></div>"+
+   "<h4>Borrado — paso 0 y R1–R4</h4><p class='rb-note'>Paso 0: si z tiene 2 hijos, y := sucesor (mínimo del subárbol derecho); se copia su clave en z (z conserva su color). Si no, y := z.</p><div class='tablewrap'><table><tr><th>Caso</th><th>Cuándo</th><th>Qué se hace</th><th>Después</th></tr>"+grp("Borrado")+"</table></div>"+
+   "<h4>Arreglo del déficit — se mira al <u>hermano</u> S y sus hijos C (cercano a x) y F (lejano)</h4><div class='tablewrap'><table><tr><th>Caso</th><th>Cuándo</th><th>Qué se hace</th><th>Después</th></tr>"+grp("Arreglo")+"</table></div>"+
+   "<p class='rb-note'><b>Rotar a la izquierda en A:</b> el hijo derecho de A sube y A baja a su izquierda (el subárbol izquierdo del que sube pasa a ser el derecho de A). Toca cualquier caso para verlo en acción.</p></div>";
+  $$("#rbBottom [data-ex]").forEach(b=>b.onclick=()=>{const g=genCase(b.dataset.ex);if(!g)return;RB.tree=g.snap;setMode("explore");doOp(g.op,g.k,"Ejemplo de "+b.dataset.ex);});}
+
+document.documentElement.style.setProperty("--rbdur",(.5/RB.speed)+"s");
+setMode(RB.mode in MODES?RB.mode:"explore");
+
+})();
+</script>
 </body>
 </html>
